@@ -15,9 +15,10 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   preloadImage?: string;
+  noindex?: boolean;
 }
 
-const { title, description, canonical, ogImage, preloadImage } = Astro.props;
+const { title, description, canonical, ogImage, preloadImage, noindex = false } = Astro.props;
 const fullTitle = `${title} | ${config.businessName}`;
 const canonicalUrl = canonical || Astro.url.href;
 ---
@@ -29,6 +30,7 @@ const canonicalUrl = canonical || Astro.url.href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     {preloadImage && (
       <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high" />

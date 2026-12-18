@@ -4,6 +4,7 @@ import { config } from '../config';
 
 interface Props {
   word: string;          // giant wordmark (single word, uppercased in CSS)
+  h1?: string;           // real page heading; when set, the wordmark becomes decoration
   eyebrow?: string;      // small label above the email
   description?: string;  // right-column intro copy
   cta?: string;          // CTA button label
@@ -13,23 +14,26 @@ interface Props {
 
 const {
   word,
+  h1,
   eyebrow = 'Nanaimo courier',
   description = '',
-  cta = 'Get an instant quote',
+  cta = 'Get a quote',
   image,
   imageAlt = '',
 } = Astro.props;
+const Tag = h1 ? 'div' : 'h1';
 ---
 
 <!-- Giant-wordmark hero — matches the homepage design language -->
 <section class="bg-brand-dark overflow-hidden border-b border-white/5">
   <div class="max-w-[1700px] mx-auto px-5 pt-12 md:pt-16 pb-14 md:pb-20">
-    <h1
+    <Tag
+      aria-hidden={h1 ? "true" : undefined}
       class="font-display font-bold text-gray-200 uppercase leading-[0.82] tracking-tight whitespace-nowrap"
       style="font-size: clamp(3rem, 21vw, 19rem)"
     >
       {word}
-    </h1>
+    </Tag>
 
     {image && (
       <div class="mt-6 md:mt-8">
@@ -57,6 +61,7 @@ const {
       </div>
 
       <div>
+        {h1 && <h1 class="font-display font-bold text-white text-2xl md:text-3xl leading-tight mb-4">{h1}</h1>}
         {description && <p class="text-gray-300 leading-relaxed mb-7">{description}</p>}
         <PhoneCTA text={cta} />
       </div>

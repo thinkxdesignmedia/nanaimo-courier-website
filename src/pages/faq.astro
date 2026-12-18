@@ -4,111 +4,85 @@ import PageHero from '../components/PageHero.astro';
 import SchemaMarkup from '../components/SchemaMarkup.astro';
 import { config } from '../config';
 
-const title = 'Courier FAQ | Nanaimo Delivery Questions';
-const description = 'Frequently asked questions about same-day courier service in Nanaimo. How we work, pricing, delivery times, rush service.';
+const title = 'Courier FAQ: Prices, Times and Service Area';
+const description = 'Answers to common questions about our Nanaimo courier service: what it costs, same-day cutoffs, where we deliver, weekends, proof of delivery and business accounts.';
 
-const faqs = [
+const faqGroups = [
   {
-    question: 'How quickly can you pick up my shipment?',
-    answer: `During business hours (7 AM–6 PM weekdays, 8 AM–4 PM weekends), we typically pick up within 30 minutes. If we have a driver nearby, pickup can be as fast as 15 minutes. Submit a quote for real-time pickup estimate.`,
+    heading: 'Booking and timing',
+    faqs: [
+      {
+        question: 'How do I book a delivery?',
+        answer: "Fill in the request form with your pickup and drop-off addresses, what you're sending and when it needs to arrive. We'll email you a price and a pickup time.",
+      },
+      {
+        question: 'How soon can you pick up?',
+        answer: "If you have a hard deadline, put it on the form and we'll tell you if we can make it.",
+      },
+      {
+        question: "What's the cutoff for same-day delivery?",
+        answer: `Inside Nanaimo, book by ${config.sameDay.cutoffWeekday} on weekdays (${config.sameDay.cutoffFriday} on Fridays) and ${config.sameDay.cutoffWeekend} on weekends. The same cutoffs apply on our out-of-town routes, but for the longer runs, the earlier you book the better.`,
+      },
+      {
+        question: "What's the difference between same-day and rush?",
+        answer: "Same-day means it's delivered before the end of the day. Rush means one driver takes it straight there with no other stops, for a higher price.",
+      },
+      {
+        question: 'Do you deliver evenings, weekends or holidays?',
+        answer: `Our hours are Mon to Fri ${config.hours.weekday} and Sat and Sun ${config.hours.weekend}.`,
+      },
+      {
+        question: 'Can I change the address after I book?',
+        answer: "Yes. Email us as soon as you can. If it hasn't been delivered yet, we'll redirect it.",
+      },
+    ],
   },
   {
-    question: 'Do you offer same-day delivery?',
-    answer: 'Yes. Order by 3 PM weekdays (2 PM Friday, 10 AM weekends), and we guarantee same-day Nanaimo delivery. Island routes have earlier cutoffs—Victoria by 10 AM, Comox by noon, etc.',
+    heading: 'Prices and payment',
+    faqs: [
+      {
+        question: 'How much does a courier cost in Nanaimo?',
+        answer: 'A base fee plus a per-km rate: $18 plus $1.50 per km, so a short 5 km run inside Nanaimo is $25.50. Rush adds 50%, and bulky deliveries cost more. Full rates are on the pricing page.',
+      },
+      {
+        question: 'Do you offer accounts for regular deliveries?',
+        answer: 'Yes. Regular customers can set up a daily or weekly route at a flat rate, billed once a month.',
+      },
+    ],
   },
   {
-    question: 'What if I need it delivered after hours?',
-    answer: 'We offer after-hours emergency service. Submit an emergency request—surcharges apply (+$25 evenings, +$50 nights/weekends), but we can usually accommodate urgent evening or overnight rushes.',
+    heading: 'Where we go',
+    faqs: [
+      {
+        question: 'What area do you cover?',
+        answer: 'All of Nanaimo and Lantzville, plus same-day runs to Parksville, Qualicum Beach, Ladysmith, Duncan, Victoria, Port Alberni, Courtenay, Comox and Campbell River. Somewhere else on the Island? Ask and we\'ll tell you.',
+      },
+      {
+        question: 'How long does Nanaimo to Victoria take?',
+        answer: 'Roughly 1.5 to 2 hours of driving down Highway 1 and over the Malahat, plus pickup and drop-off. No ferry needed.',
+      },
+    ],
   },
   {
-    question: 'Can I track my delivery in real time?',
-    answer: 'Yes. You get a tracking link. See driver location, ETA, and proof of delivery (photo + signature + timestamp) all in real-time on your phone.',
-  },
-  {
-    question: 'What if the driver can\'t find my address?',
-    answer: 'We check addresses before dispatch. If there\'s any ambiguity, our driver calls ahead. Building access issues, gate codes, dock procedures—we coordinate before arrival.',
-  },
-  {
-    question: 'Do you handle oversized or fragile items?',
-    answer: 'Yes. Furniture, artwork, equipment—we wrapping and handle with care. Fragile items need special padding; let us know and we\'ll quote accordingly.',
-  },
-  {
-    question: 'Can I modify my delivery address after I book?',
-    answer: 'Contact us immediately if you need to change the address. If the driver hasn\'t picked up yet, no problem—we divert them. Changes within 15 minutes are usually free.',
-  },
-  {
-    question: 'What if I need to reschedule?',
-    answer: 'Contact us to reschedule. Reschedule within 1 hour of pickup? Usually no charge. After 1 hour? 25% cancellation fee. We hold the driver slot; we need notice to release them.',
-  },
-  {
-    question: 'Do you do multi-stop deliveries?',
-    answer: 'Yes. Pickup multiple items, drop them off at different locations. We charge $5 per additional stop after the first pickup/dropoff. Route-optimized for efficiency.',
-  },
-  {
-    question: 'What\'s your service area?',
-    answer: 'Nanaimo as the hub. Same-day delivery anywhere in Nanaimo. Island routes include Victoria, Duncan, Parksville, Comox, Campbell River, and Port Alberni. We also serve Vancouver Island beyond the central Island.',
-  },
-  {
-    question: 'Do you deliver on weekends?',
-    answer: 'Yes, weekends are available. Saturday–Sunday hours 8 AM–4 PM. Same-day cutoff 10 AM. Limited drivers on weekends, so confirm availability for 10 AM+ orders.',
-  },
-  {
-    question: 'Do you deliver holidays?',
-    answer: 'We\'re usually open on most holidays. Easter, Christmas, and stat holidays have limited staff. Call ahead if you need a holiday delivery.',
-  },
-  {
-    question: 'How much does delivery cost?',
-    answer: 'Base $18 + $1.50 per kilometer. Rush delivery +50%. Oversized items $35 base + $2.00/km. See our pricing page for full rate card and examples.',
-  },
-  {
-    question: 'Do you offer monthly accounts for regular deliveries?',
-    answer: 'Yes. Businesses with recurring routes get flat monthly rates, 30–50% cheaper than one-off same-day. Daily or weekly options available. Call for volume quote.',
-  },
-  {
-    question: 'What payment methods do you accept?',
-    answer: 'Invoice (net 30 for accounts), credit card (Visa/Mastercard), or phone payment. Monthly accounts get consolidated invoicing. Ask about payment terms.',
-  },
-  {
-    question: 'Can you handle temperature-controlled shipments?',
-    answer: 'Yes. Refrigerated (+$10), frozen/dry ice (+$15), or insulated room-temp (+$5). Medical, pharmacy, and lab specimens handled daily.',
-  },
-  {
-    question: 'Do you provide proof of delivery?',
-    answer: 'Always. Signature + timestamp + photo + driver details. Delivered to your email automatically. Legal and accountability built-in.',
-  },
-  {
-    question: 'What if the package is late?',
-    answer: 'Late delivery is rare. If we miss a cutoff time we promised, call us immediately. We track every dispatch and take accountability seriously. Discuss compensation on a case-by-case basis.',
-  },
-  {
-    question: 'How much does a courier cost in Nanaimo?',
-    answer: 'Cost depends on distance and urgency. Base rate: $18 + $1.50 per km for standard same-day delivery. Example: 10 km delivery = $33. Rush delivery adds 50%. See our pricing page for full details and examples.',
-  },
-  {
-    question: 'What\'s the difference between rush and same-day delivery?',
-    answer: 'Same-day: delivery by 5 PM, standard rate ($18 + $1.50/km). Rush: 1–2 hour turnaround, costs 50% more. Choose rush for urgent, same-day for planned deliveries.',
-  },
-  {
-    question: 'How long does it take to courier from Nanaimo to Victoria?',
-    answer: 'Ferry route (standard): 3.5 hours total (pickup, ferry crossing, delivery). Highway route (alternate): 4–5 hours. Cutoff time: 10 AM weekdays for same-day delivery. Winter Malahat weather may add 30 minutes.',
-  },
-  {
-    question: 'Can I track my courier package in real time?',
-    answer: 'Yes. Real-time tracking via email or phone. You see driver location, ETA, and photo proof on delivery. All automatically emailed to you.',
-  },
-  {
-    question: 'Do you deliver on weekends in Nanaimo?',
-    answer: 'Yes. Weekend delivery available Saturday–Sunday, 8 AM–4 PM. Same-day cutoff: 10 AM. Weekend surcharge: +$75. Limited drivers, so confirm availability.',
-  },
-  {
-    question: 'How do I send a legal document via courier?',
-    answer: 'Call with your deadline and document details. We handle pickup from your office, courthouse filing (if applicable), and return proof to you. Nanaimo courthouse flat rate: $35. Island routes available.',
-  },
-  {
-    question: 'What\'s included in medical courier service?',
-    answer: 'Temperature-controlled, insured, tracked delivery. Chain-of-custody documentation available. Specimen handling, pharmacy delivery, and lab pickup all supported. PIPEDA-compliant confidentiality.',
+    heading: 'Handling and proof',
+    faqs: [
+      {
+        question: 'Do you take bulky or fragile items?',
+        answer: 'Yes. Tell us on the form so we send the right vehicle and bring padding.',
+      },
+      {
+        question: 'Do I get proof of delivery?',
+        answer: "Yes. You get an email when it's dropped off.",
+      },
+      {
+        question: "What if it's late?",
+        answer: "If we can see it's going to be late, we'll email you before the deadline, not after.",
+      },
+    ],
   },
 ];
+
+const faqs = faqGroups.flatMap((group) => group.faqs);
 ---
 
 <BaseLayout {title} {description}>
@@ -116,36 +90,43 @@ const faqs = [
 
   <PageHero
     word="FAQ"
-    eyebrow="Questions"
+    h1="Nanaimo Courier FAQ"
+    eyebrow="Email us"
     description="Everything you need to know about same-day courier service in Nanaimo."
+    cta="Get a quote"
   />
 
   <section class="section-container">
     <div class="max-w-3xl">
-      {faqs.map((faq, i) => (
-        <details key={i} class="mb-6 group border border-gray-300 rounded p-6 hover:border-brand-blue transition cursor-pointer">
-          <summary class="font-bold text-lg text-gray-900 group-open:text-brand-blue list-none">
-            <span class="flex justify-between items-center">
-              <span>{faq.question}</span>
-              <span class="text-brand-blue text-xl">+</span>
-            </span>
-          </summary>
-          <p class="text-gray-700 mt-4 leading-relaxed">
-            {faq.answer}
-          </p>
-        </details>
+      {faqGroups.map((group) => (
+        <div class="mb-12">
+          <h2>{group.heading}</h2>
+          {group.faqs.map((faq) => (
+            <details class="mb-6 group border border-gray-300 rounded p-6 hover:border-brand-blue transition cursor-pointer">
+              <summary class="font-bold text-lg text-gray-900 group-open:text-brand-blue list-none">
+                <span class="flex justify-between items-center">
+                  <span>{faq.question}</span>
+                  <span class="text-brand-blue text-xl">+</span>
+                </span>
+              </summary>
+              <p class="text-gray-700 mt-4 leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
       ))}
     </div>
   </section>
 
-  <section class="bg-gray-50 section-container">
+  <section id="quote" class="bg-gray-50 section-container">
     <h2 class="text-center mb-8">Didn't Find Your Answer?</h2>
     <div class="text-center">
       <p class="text-gray-700 mb-6">
-        Submit a quote request or contact us. Our team answers courier questions all day.
+        Send a request or email us at <a href={`mailto:${config.email}`} class="text-brand-blue hover:underline">{config.email}</a>.
       </p>
       <a
-        href="#quote"
+        href="/contact/"
         class="cta-button inline-block"
       >
         Get a Quote

@@ -2,21 +2,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
-import B2BCTA from '../../components/B2BCTA.astro';
 import PhoneCTA from '../../components/PhoneCTA.astro';
 import SchemaMarkup from '../../components/SchemaMarkup.astro';
 import FAQ from '../../components/FAQ.astro';
 import { config } from '../../config';
 
-const title = 'Same-Day Delivery Nanaimo';
-const description = 'Same-day courier delivery across Nanaimo. 3-hour delivery guarantee, low cost, no hidden fees. Get an instant quote online.';
+const title = 'Same-Day Delivery in Nanaimo';
+const description = "Need it across Nanaimo today? Same-day courier for documents, parcels and parts. Book by the cutoff and it's delivered today. Get a quote online.";
 
 const faqs = [
-  { q: "What's included in same-day delivery?", a: 'Pickup from your location, real-time tracking, safe transport, and proof of delivery. Signature required at dropoff.' },
-  { q: 'Can I modify my delivery address after I book?', a: "Yes—contact us immediately if you need to change the dropoff. We'll divert the driver if possible. Changes within 15 minutes are usually free." },
-  { q: 'Do you do after-hours deliveries?', a: 'Yes. After-hours emergency delivery is available—contact us to arrange. Rush surcharge applies.' },
-  { q: 'Is there a size limit?', a: 'No hard limit. We handle everything from letters to oversized items. Oversized items may have different rates—get a quote online.' },
-  { q: "What if my package doesn't fit in a car?", a: 'We can handle oversized parcels and bulky items that need a larger vehicle. Get an oversized-item quote online.' },
+  { q: 'Can I change the drop-off address after booking?', a: "Yes. Email us as soon as you can and we'll redirect it if it hasn't been dropped off yet." },
+  { q: 'Is there a size limit?', a: 'Most things fit in a car. For bulky or heavy items, tell us on the form so we send the right vehicle.' },
+  { q: 'Do you deliver evenings?', a: 'We deliver during our hours: Monday to Friday 7 AM to 6 PM, and Saturday and Sunday 8 AM to 4 PM.' },
 ];
 ---
 
@@ -26,38 +23,40 @@ const faqs = [
   <!-- Hero -->
   <PageHero
     word="Same-Day"
+    h1="Same-Day Courier Delivery in Nanaimo"
     eyebrow="Same-day delivery"
-    description="Local courier with a 3-hour delivery guarantee. Nanaimo businesses trust us for urgent shipments, last-minute documents, and time-sensitive parcels."
+    description="Something has to get from one side of Nanaimo to the other before the end of the day. Send us the addresses, we pick it up, and it's delivered today. You get proof by email when it arrives."
+    cta="Get a quote"
     image="/images/parcels.jpg"
     imageAlt="Labelled courier parcels ready for same-day pickup in Nanaimo"
   />
 
   <!-- How It Works -->
   <section class="section-container">
-    <h2>How Same-Day Delivery Works</h2>
+    <h2>How It Works</h2>
 
     <div class="grid md:grid-cols-4 gap-6 mb-12">
       <div class="text-center">
         <div class="text-4xl font-bold text-brand-blue mb-2">1</div>
-        <h3 class="text-lg font-semibold mb-2">Call or Quote</h3>
+        <h3 class="text-lg font-semibold mb-2">Send a Request</h3>
         <p class="text-gray-600 text-sm">
-          Submit pickup address, dropoff, and what time you need it there.
+          Send a request with both addresses and what you're sending.
         </p>
       </div>
 
       <div class="text-center">
         <div class="text-4xl font-bold text-brand-blue mb-2">2</div>
-        <h3 class="text-lg font-semibold mb-2">We Pick Up</h3>
+        <h3 class="text-lg font-semibold mb-2">Get a Price</h3>
         <p class="text-gray-600 text-sm">
-          Driver picks up from your location within 30 minutes during business hours.
+          We email you a price and a pickup time.
         </p>
       </div>
 
       <div class="text-center">
         <div class="text-4xl font-bold text-brand-blue mb-2">3</div>
-        <h3 class="text-lg font-semibold mb-2">Track Live</h3>
+        <h3 class="text-lg font-semibold mb-2">We Pick It Up</h3>
         <p class="text-gray-600 text-sm">
-          Get real-time updates. See driver location and ETA to destination.
+          It's picked up and taken to the drop-off.
         </p>
       </div>
 
@@ -65,7 +64,7 @@ const faqs = [
         <div class="text-4xl font-bold text-brand-blue mb-2">4</div>
         <h3 class="text-lg font-semibold mb-2">Proof of Delivery</h3>
         <p class="text-gray-600 text-sm">
-          Signature + timestamp + photo. Delivered to your inbox instantly.
+          You get proof of delivery by email.
         </p>
       </div>
     </div>
@@ -73,103 +72,61 @@ const faqs = [
 
   <!-- Cutoff Times -->
   <section class="bg-gray-50 section-container">
-    <h2>Same-Day Delivery Cutoff Times</h2>
+    <h2>Same-Day Cutoff Times</h2>
 
     <div class="max-w-3xl">
-      <p class="text-gray-700 mb-6">
-        Need it the same day? Here's when you need to call or submit your quote:
-      </p>
-
       <div class="space-y-4">
         <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Monday–Thursday</h3>
-          <p class="text-lg font-semibold text-brand-blue">3:00 PM cutoff</p>
-          <p class="text-gray-600 text-sm mt-1">Orders placed by 3 PM guarantee same-day delivery by 6 PM.</p>
+          <h3 class="font-bold mb-2">Monday to Thursday</h3>
+          <p class="text-lg font-semibold text-brand-blue">Book by 3 PM</p>
+          <p class="text-gray-600 text-sm mt-1">for delivery today</p>
         </div>
 
         <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
           <h3 class="font-bold mb-2">Friday</h3>
-          <p class="text-lg font-semibold text-brand-blue">2:00 PM cutoff</p>
-          <p class="text-gray-600 text-sm mt-1">Plan ahead for Friday—weekend delivery not guaranteed until Monday.</p>
+          <p class="text-lg font-semibold text-brand-blue">Book by 2 PM</p>
+          <p class="text-gray-600 text-sm mt-1">for delivery today</p>
         </div>
 
         <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Saturday & Sunday</h3>
-          <p class="text-lg font-semibold text-brand-blue">10:00 AM cutoff</p>
-          <p class="text-gray-600 text-sm mt-1">Weekend same-day available, but call to confirm driver availability.</p>
+          <h3 class="font-bold mb-2">Saturday and Sunday</h3>
+          <p class="text-lg font-semibold text-brand-blue">Book by 10 AM</p>
+          <p class="text-gray-600 text-sm mt-1">for delivery today</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Real-World Use Cases -->
-  <section class="section-container">
-    <h2>Who Uses Same-Day Delivery?</h2>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="card">
-        <h3>Law Firms</h3>
-        <p class="text-gray-600">
-          Last-minute courthouse files, urgent legal documents, deposition materials. Our drivers know Nanaimo courthouse procedures.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Medical & Pharmacy</h3>
-        <p class="text-gray-600">
-          Urgent lab results, prescription transfers, medical records. Temperature-controlled options for sensitive shipments.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Auto Parts & Shops</h3>
-        <p class="text-gray-600">
-          Rush parts delivery to keep shops running. Nanaimo-wide coverage in 3 hours or less.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Print & Design</h3>
-        <p class="text-gray-600">
-          Final files, rush proofs, marketing collateral. Same-day turnaround for tight deadlines.
-        </p>
-      </div>
+      <p class="text-gray-700 mt-6">
+        Booked after the cutoff? Send it anyway. If we can still get it there today we'll tell you, and if not it goes first thing next morning.
+      </p>
     </div>
   </section>
 
   <!-- Pricing -->
-  <section class="bg-gray-50 section-container">
-    <h2>Same-Day Pricing</h2>
+  <section class="section-container">
+    <h2>What It Costs</h2>
 
     <div class="max-w-2xl">
-      <p class="text-gray-700 mb-6">
-        Transparent pricing. No surprise fees. Same-day delivery in Nanaimo starts at a base rate plus per-kilometer charge.
-      </p>
-
       <div class="bg-white p-6 rounded border border-gray-300 mb-6">
-        <h3 class="font-bold mb-4">Standard Same-Day Rate</h3>
         <ul class="space-y-3 text-gray-700">
-          <li><strong>Base rate:</strong> $18</li>
+          <li><strong>Base fee:</strong> $18</li>
           <li><strong>Per km:</strong> $1.50</li>
-          <li><strong>Oversized:</strong> $35 base + $2.00/km</li>
-          <li><strong>Multiple stops:</strong> Add $5 per additional pickup/dropoff</li>
+          <li><strong>5 km run:</strong> $25.50</li>
+          <li><strong>15 km run:</strong> $40.50</li>
+          <li><strong>25 km run:</strong> $55.50</li>
         </ul>
       </div>
 
       <p class="text-sm text-gray-600 mb-6">
-        Rush surcharge (+50%) available for deliveries needed within 1 hour. See full pricing on our <a href="/pricing" class="text-brand-blue font-semibold">pricing page</a>.
+        Full rates are on the <a href="/pricing" class="text-brand-blue font-semibold">pricing page</a>.
       </p>
 
-      <PhoneCTA text="Get Exact Quote" />
+      <PhoneCTA text="Get a quote" />
     </div>
   </section>
-
-  <!-- Quote Form -->
-  <QuoteForm />
 
   <!-- FAQ -->
   <FAQ title="Same-Day Delivery FAQ" faqs={faqs} />
 
-  <!-- B2B CTA -->
-  <B2BCTA />
+  <!-- Quote Form -->
+  <QuoteForm />
 </BaseLayout>

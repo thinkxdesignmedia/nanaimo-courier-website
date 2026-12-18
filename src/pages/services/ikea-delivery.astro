@@ -2,177 +2,67 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
-import B2BCTA from '../../components/B2BCTA.astro';
 import PhoneCTA from '../../components/PhoneCTA.astro';
 import SchemaMarkup from '../../components/SchemaMarkup.astro';
-import FAQ from '../../components/FAQ.astro';
-import { config } from '../../config';
 
-const title = 'IKEA Delivery & Assembly Nanaimo';
-const description = 'Fast IKEA pickup and delivery to Nanaimo. Same-day or next-day service for furniture, decor, and household items. Assembly available.';
-
-const faqs = [
-  { q: 'Do you deliver IKEA items ordered online or in-store?', a: 'Both. Online orders ready for pickup, or we can pick up in-store purchases on your behalf. Tell us what you need.' },
-  { q: 'How long does assembly take?', a: 'Depends on the item. A simple desk: 30 minutes. A PAX wardrobe: 1–2 hours. A full bedroom set: 3–4 hours. We provide time estimates upfront.' },
-  { q: 'Do you provide old furniture removal?', a: 'Yes. Removing old furniture costs extra ($20–$50 per item) depending on size and haul distance. Ask when you order.' },
-  { q: 'What if something arrives damaged?', a: 'We inspect items before delivery. Damage is rare, but if it happens, we document it and coordinate directly with IKEA for replacement or refund.' },
-  { q: 'Can you deliver to offices or retail spaces?', a: 'Absolutely. We deliver to homes, offices, retail stores, and warehouses. Commercial assembly and bulk orders welcome.' },
-  { q: 'How soon can you deliver?', a: 'Same-day delivery for orders placed before 2 PM. Next-day delivery otherwise. Island-wide orders may take 2–3 business days depending on distance.' },
-];
+const title = 'IKEA & Furniture Delivery in Nanaimo';
+const description = 'Furniture delivery in Nanaimo. IKEA orders, Marketplace finds and store purchases picked up and brought inside. Get a quote.';
 ---
 
 <BaseLayout {title} {description}>
-  <SchemaMarkup type="Service" data={{ serviceName: 'IKEA Delivery', description }} />
+  <SchemaMarkup type="Service" data={{ serviceName: 'IKEA and Furniture Delivery', description }} />
 
   <!-- Hero -->
   <PageHero
     word="IKEA"
-    eyebrow="IKEA delivery & assembly"
-    description="Order from IKEA online. We pick up, deliver to your home, and assemble your furniture — same-day or next-day across Vancouver Island."
+    h1="IKEA and Furniture Delivery in Nanaimo"
+    eyebrow="IKEA and furniture delivery"
+    description="Flat-pack boxes don't fit in a hatchback. We pick up IKEA orders, store purchases and Marketplace finds and bring them inside, not just to the curb."
+    cta="Get a quote"
   />
 
-  <!-- How It Works -->
+  <!-- What We Pick Up -->
   <section class="section-container">
-    <h2>How IKEA Delivery Works</h2>
-
-    <div class="grid md:grid-cols-4 gap-6 mb-12">
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">1</div>
-        <h3 class="text-lg font-semibold mb-2">Order at IKEA</h3>
-        <p class="text-gray-600 text-sm">
-          Shop and order online at IKEA.com. Choose pickup at Nanaimo location. Let us know your delivery preference.
-        </p>
-      </div>
-
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">2</div>
-        <h3 class="text-lg font-semibold mb-2">We Pick Up</h3>
-        <p class="text-gray-600 text-sm">
-          Our drivers collect your order from IKEA. We handle large items, flat-pack boxes, everything carefully packed.
-        </p>
-      </div>
-
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">3</div>
-        <h3 class="text-lg font-semibold mb-2">Professional Delivery</h3>
-        <p class="text-gray-600 text-sm">
-          Delivered to your home or office. We position furniture where you want it and protect your floors and walls.
-        </p>
-      </div>
-
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">4</div>
-        <h3 class="text-lg font-semibold mb-2">Assembly (Optional)</h3>
-        <p class="text-gray-600 text-sm">
-          Add assembly for an extra fee. We assemble beds, desks, shelving, cabinets—anything from IKEA.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Service Options -->
-  <section class="bg-gray-50 section-container">
-    <h2>IKEA Delivery Options</h2>
+    <h3 class="mb-6">What we pick up</h3>
 
     <div class="max-w-3xl">
-      <p class="text-gray-700 mb-6">
-        Choose the service that fits your needs:
-      </p>
-
       <div class="space-y-4">
         <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Delivery Only</h3>
-          <p class="text-gray-600 text-sm">We pick up and deliver your IKEA order. You or a handyperson assembles at home.</p>
+          <p class="text-gray-600">IKEA orders</p>
         </div>
 
         <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Delivery + Full Assembly</h3>
-          <p class="text-gray-600 text-sm">We deliver and assemble everything. Beds, desks, wardrobes, kitchen items—all set up and ready to use.</p>
+          <p class="text-gray-600">Furniture from Nanaimo stores</p>
         </div>
 
         <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Delivery + Partial Assembly</h3>
-          <p class="text-gray-600 text-sm">We deliver and assemble complex items (beds, large furniture). You handle simple items. Flexible pricing.</p>
+          <p class="text-gray-600">Facebook Marketplace and Kijiji buys around Nanaimo</p>
         </div>
-
-        <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Island-Wide Service</h3>
-          <p class="text-gray-600 text-sm">Serving Nanaimo, Parksville, Duncan, Comox, and surrounding areas. Rural delivery quotes available.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Real-World Use Cases -->
-  <section class="section-container">
-    <h2>Who Uses IKEA Delivery?</h2>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="card">
-        <h3>New Homeowners</h3>
-        <p class="text-gray-600">
-          Moving in? We pick up your IKEA order, deliver, and assemble. No stress, no confusion with instruction manuals.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Busy Professionals</h3>
-        <p class="text-gray-600">
-          No time to pick up or assemble furniture. We handle everything. Your new desk or bookshelf is ready when you get home.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Renovation Projects</h3>
-        <p class="text-gray-600">
-          Kitchen renovations, office redesigns, employee onboarding. We deliver and assemble IKEA furniture for any scale.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Corporate Offices</h3>
-        <p class="text-gray-600">
-          Furnish new office space with IKEA desks, filing cabinets, and modular furniture. We handle bulk orders and assembly.
-        </p>
       </div>
     </div>
   </section>
 
   <!-- Pricing -->
   <section class="bg-gray-50 section-container">
-    <h2>IKEA Delivery & Assembly Pricing</h2>
+    <h2>What It Costs</h2>
 
     <div class="max-w-2xl">
-      <p class="text-gray-700 mb-6">
-        Simple, transparent pricing based on order size and assembly complexity.
-      </p>
-
       <div class="bg-white p-6 rounded border border-gray-300 mb-6">
-        <h3 class="font-bold mb-4">Standard Pricing</h3>
         <ul class="space-y-3 text-gray-700">
-          <li><strong>Delivery only (Nanaimo):</strong> $20–$35 (based on order size)</li>
-          <li><strong>North end/Parksville:</strong> $35–$50</li>
-          <li><strong>Island-wide (Duncan/Comox):</strong> $50–$75 (call for quote)</li>
-          <li><strong>Assembly per item:</strong> $30–$80 (beds, desks, wardrobes, etc.)</li>
-          <li><strong>Full assembly package:</strong> $150–$300 (typical bedroom/office set)</li>
-          <li><strong>Bulk orders (5+ items):</strong> Discount available—call for pricing</li>
+          <li><strong>Nanaimo:</strong> $20 to $35</li>
+          <li><strong>Parksville:</strong> quoted by distance. Send a request for a price.</li>
+          <li>Bulky or multi-item loads are quoted.</li>
         </ul>
       </div>
 
       <p class="text-sm text-gray-600 mb-6">
-        Delivery and assembly are quoted separately. Assembly time varies by furniture type and complexity. Call for exact estimate.
+        <strong>Small print:</strong> we're an independent courier and aren't connected with IKEA.
       </p>
 
-      <PhoneCTA text="Get Instant Quote" />
+      <PhoneCTA text="Get a quote" />
     </div>
   </section>
 
   <!-- Quote Form -->
   <QuoteForm />
-
-  <!-- FAQ -->
-  <FAQ title="IKEA Delivery FAQ" faqs={faqs} />
-
-  <!-- B2B CTA -->
-  <B2BCTA />
 </BaseLayout>

@@ -7,57 +7,65 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   {turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
   <div class="max-w-2xl mx-auto px-4">
-    <h2 class="text-center mb-8">Get an Instant Quote</h2>
+    <h2 class="text-center mb-4">Get a courier quote</h2>
+    <p class="text-center text-gray-300 mb-8">Tell us what's moving and where. We'll email you a price.</p>
 
     <form id="quote-form" class="space-y-4">
       <div class="grid md:grid-cols-2 gap-4">
         <input
           type="text"
           name="pickup_location"
-          placeholder="Pickup Address"
+          placeholder="Pickup address"
           class="form-input"
           required
         />
         <input
           type="text"
           name="dropoff_location"
-          placeholder="Drop-off Address"
+          placeholder="Drop-off address"
           class="form-input"
           required
         />
       </div>
 
       <div class="grid md:grid-cols-2 gap-4">
-        <select name="package_size" class="form-input" required aria-label="Package size">
-          <option value="">Select Package Size</option>
-          <option value="letter">Letter/Small</option>
-          <option value="medium">Medium Box</option>
-          <option value="large">Large Box</option>
-          <option value="oversized">Oversized Item</option>
+        <select name="package_size" class="form-input" required aria-label="What are you sending?">
+          <option value="">What are you sending?</option>
+          <option value="Envelope">Envelope</option>
+          <option value="Small box">Small box</option>
+          <option value="Large box">Large box</option>
+          <option value="Bulky or oversized">Bulky or oversized</option>
         </select>
 
-        <input type="date" name="needed_by" class="form-input" required aria-label="Needed by (date)" />
+        <select name="needed_by" class="form-input" required aria-label="When does it need to get there?">
+          <option value="">When does it need to get there?</option>
+          <option value="Today, as soon as possible">Today, as soon as possible</option>
+          <option value="Today, by a set time">Today, by a set time</option>
+          <option value="Another day">Another day</option>
+          <option value="Regular run">Regular run</option>
+        </select>
       </div>
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Your Email"
-        class="form-input"
-        required
-      />
-
-      <input
-        type="tel"
-        name="phone"
-        placeholder="Your Phone"
-        class="form-input"
-        required
-      />
+      <div class="grid md:grid-cols-2 gap-4">
+        <input
+          type="text"
+          name="name"
+          placeholder="Your name"
+          class="form-input"
+          required
+        />
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          class="form-input"
+          required
+        />
+      </div>
 
       <textarea
         name="notes"
-        placeholder="Any special instructions? (optional)"
+        placeholder="Anything else we should know? (gate codes, who to ask for, fragile)"
         class="form-input h-24"
       ></textarea>
 
@@ -74,13 +82,13 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         class="w-full cta-button"
         id="quote-submit"
       >
-        Get Quote Now
+        Send my request
       </button>
 
       <div id="quote-status" class="text-center text-sm"></div>
 
       <p class="text-center text-sm text-gray-400">
-        We'll respond within 15 minutes during business hours.
+        We reply by email. No phone tag.
       </p>
     </form>
   </div>
@@ -127,7 +135,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
         const result = await response.json();
 
         if (response.ok && result.success) {
-          statusDiv.textContent = '✅ Quote request submitted! We\'ll contact you shortly.';
+          statusDiv.textContent = '✅ Request sent. We\'ll email you a price.';
           statusDiv.className = 'text-center text-sm text-green-600 mt-2';
           form.reset();
           // Reset Turnstile
@@ -138,12 +146,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
             statusDiv.textContent = '';
           }, 5000);
         } else {
-          statusDiv.textContent = `❌ ${result.error || 'Error submitting quote. Please call us instead.'}`;
+          statusDiv.textContent = `❌ ${result.error || 'Something went wrong. Please try again or email us.'}`;
           statusDiv.className = 'text-center text-sm text-red-600 mt-2';
         }
       } catch (error) {
         console.error('Quote submission error:', error);
-        statusDiv.textContent = '❌ Error submitting quote. Please call us instead.';
+        statusDiv.textContent = '❌ Something went wrong. Please try again or email us.';
         statusDiv.className = 'text-center text-sm text-red-600 mt-2';
       } finally {
         submitBtn.disabled = false;

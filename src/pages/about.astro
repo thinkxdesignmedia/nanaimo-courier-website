@@ -3,85 +3,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { config } from '../config';
 
-const title = 'About Us';
-const description = 'A local same-day courier for Nanaimo and central Vancouver Island — real route knowledge, reliable dispatch, no runaround. Ferry-aware, deadline-conscious.';
+const title = 'About Us | Local Same-Day Courier in Nanaimo, BC';
+const description = `${config.businessName} is a local same-day courier based in Nanaimo, BC, delivering across the city and the mid-Island. Who we are and how we work.`;
 ---
 
 <BaseLayout {title} {description}>
   <PageHero
     word="About"
-    eyebrow="About us"
-    description="We know every road on Vancouver Island — Nanaimo, ferries, mountain routes, cutoff times. Same-day courier, business logistics, and reliability."
+    h1="About Nanaimo Courier"
+    eyebrow="Email us"
+    description={`${config.businessName} is a local same-day courier based right here in Nanaimo. We move documents, parcels, parts and the odd piece of furniture across the city and up and down the Island, for businesses and for regular people with something that has to get somewhere today.`}
+    cta="Get a quote"
   />
 
   <section class="section-container">
     <div class="max-w-3xl">
-      <h2>Who We Are</h2>
-
-      <p class="text-gray-700 mb-6">
-        {config.businessName} is a Nanaimo-based same-day courier service. We specialize in time-critical deliveries across central Vancouver Island—legal documents, medical specimens, rush parts, overnight manufacturing, and everything in between.
-      </p>
-
-      <p class="text-gray-700 mb-6">
-        We're not a national mega-carrier. We're a local operation that knows Nanaimo streets, courthouse procedures, ferry schedules, and how to move fast when it matters.
-      </p>
-
-      <h2>Why Choose Us</h2>
+      <h2>How We Work</h2>
 
       <div class="grid md:grid-cols-2 gap-8 mb-12">
         <div>
-          <h3 class="text-brand-blue font-bold mb-3">Local Knowledge</h3>
+          <h3 class="text-brand-blue font-bold mb-3">Local first</h3>
           <p class="text-gray-700">
-            Our drivers live and work in Nanaimo. They know the Malahat, ferry schedules, highway patterns, courthouse security, and hospital access points. Local means faster.
+            Nanaimo is home, so we know which way to go when the Parkway is backed up and where the loading zone is downtown.
           </p>
         </div>
 
         <div>
-          <h3 class="text-brand-blue font-bold mb-3">Speed When It Matters</h3>
+          <h3 class="text-brand-blue font-bold mb-3">Price before pickup</h3>
           <p class="text-gray-700">
-            Pickup within 30 minutes. Same-day delivery across the island. Rush service available 24/7. We move because your deadline doesn't care about our schedule.
+            You get a firm quote by email before anything moves.
           </p>
         </div>
 
         <div>
-          <h3 class="text-brand-blue font-bold mb-3">Reliability</h3>
+          <h3 class="text-brand-blue font-bold mb-3">Proof on every delivery</h3>
           <p class="text-gray-700">
-            99%+ on-time delivery. Real-time tracking. Proof of delivery with photo and signature. You know exactly where your shipment is, always.
+            You get an email when it's dropped off.
           </p>
         </div>
 
         <div>
-          <h3 class="text-brand-blue font-bold mb-3">B2B Built</h3>
+          <h3 class="text-brand-blue font-bold mb-3">Straight answers</h3>
           <p class="text-gray-700">
-            We work with law firms, medical facilities, manufacturing, auto parts, print shops. Volume accounts get flat monthly rates and dedicated service.
+            If we can't make your deadline, we'll tell you before we pick it up, not after.
           </p>
         </div>
       </div>
 
-      <h2>Our Commitment</h2>
+      <div id="quote">
+        <h2>Get in Touch</h2>
 
-      <p class="text-gray-700 mb-6">
-        We treat every shipment as urgent because to our customers, it is. Late delivery for you might mean lost revenue, malpractice risk, or patient care delays. We take that seriously.
-      </p>
-
-      <p class="text-gray-700 mb-6">
-        No games. No surprise fees. Transparent pricing, real-time tracking, and drivers who know what they're doing.
-      </p>
-
-      <h2>Get in Touch</h2>
-
-      <p class="text-gray-700 mb-4">
-        Have questions? Send us a message or submit a quote request.
-      </p>
-
-      <div class="bg-gray-50 p-6 rounded">
-        <p class="text-gray-700 mb-4"><strong>Email:</strong> {config.email}</p>
-        <p class="text-sm text-gray-600">
-          {config.hours.weekday} weekdays • {config.hours.weekend} weekends
+        <p class="text-gray-700 mb-4">
+          Send a request through the <a href="/contact/" class="text-brand-blue hover:underline font-semibold">quote form</a> or email us at <a href={`mailto:${config.email}`} class="text-brand-blue hover:underline font-semibold">{config.email}</a>. We reply during business hours, Mon to Fri {config.hours.weekday}, Sat and Sun {config.hours.weekend}.
         </p>
-        <p class="text-sm text-gray-600 mt-4">
-          <a href="/contact" class="text-brand-blue hover:underline font-semibold">Send us a message</a> or <a href="#quote" class="text-brand-blue hover:underline font-semibold">get a quote</a>
-        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mt-6">
+          <a href="/contact/" class="inline-block cta-button">Get a quote</a>
+          <a href={`mailto:${config.email}`} class="inline-block cta-button-outline">Email us</a>
+        </div>
       </div>
     </div>
   </section>

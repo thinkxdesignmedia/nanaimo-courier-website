@@ -2,172 +2,57 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import QuoteForm from '../../components/QuoteForm.astro';
-import B2BCTA from '../../components/B2BCTA.astro';
 import PhoneCTA from '../../components/PhoneCTA.astro';
 import SchemaMarkup from '../../components/SchemaMarkup.astro';
-import FAQ from '../../components/FAQ.astro';
-import { config } from '../../config';
 
-const title = 'Grocery Pickup & Delivery Nanaimo';
-const description = 'Fast grocery delivery from Nanaimo stores. Order online, we pick up from Save-On Foods, Thrifty Foods, and deliver same-day to your door.';
-
-const faqs = [
-  { q: 'How long do groceries stay fresh in transit?', a: 'Our insulated delivery bags and temperature control keep groceries at the right temperature for up to 2 hours. Most Nanaimo deliveries take 45 minutes—well within the safe window.' },
-  { q: 'What if an item is out of stock?', a: "The grocery store will substitute a similar item or refund you. You'll be notified before we deliver. Your order cost never changes—you only pay our delivery fee." },
-  { q: 'Can I request specific produce quality or cuts?', a: 'Yes. Add special instructions to your store order (ripe avocados, deli meat thickness, etc.). Our drivers communicate with customer service to ensure your preferences.' },
-  { q: 'How fast can you deliver?', a: "Same-day delivery with 2 hours' notice for most orders. Off-peak times (9 AM–11 AM weekdays) often see 45-minute delivery. Check with us for fastest times." },
-  { q: 'Do you deliver alcohol or age-restricted items?', a: 'Yes, with valid ID required at delivery. All liquor/restricted items are delivered by ID-verified drivers only.' },
-];
+const title = 'Grocery Pickup & Delivery in Nanaimo';
+const description = "Grocery order ready but you can't get there? We pick it up from Save-On, Thrifty's and other Nanaimo stores and bring it home. Flat local fee.";
 ---
 
 <BaseLayout {title} {description}>
-  <SchemaMarkup type="Service" data={{ serviceName: 'Grocery Pickup Delivery', description }} />
+  <SchemaMarkup type="Service" data={{ serviceName: 'Grocery Pickup and Delivery', description }} />
 
   <!-- Hero -->
   <PageHero
     word="Grocery"
-    eyebrow="Grocery delivery"
-    description="Order from your favourite Nanaimo grocery store online. We pick it up and deliver it fresh to your home — same-day service, every day."
+    h1="Grocery Pickup and Delivery in Nanaimo"
+    eyebrow="Grocery pickup"
+    description="Order your groceries for pickup like you normally would. We collect them from the store and bring them to your door, so you're not driving across town at 5 PM."
+    cta="Get a quote"
     image="/images/grocery.jpg"
-    imageAlt="Fresh produce at a Nanaimo grocery store, ready for same-day delivery"
+    imageAlt="Fresh produce at a Nanaimo grocery store"
   />
 
-  <!-- How It Works -->
-  <section class="section-container">
-    <h2>How Grocery Pickup Works</h2>
-
-    <div class="grid md:grid-cols-4 gap-6 mb-12">
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">1</div>
-        <h3 class="text-lg font-semibold mb-2">Order Online</h3>
-        <p class="text-gray-600 text-sm">
-          Place your grocery order with Save-On, Thrifty, or your preferred Nanaimo grocer. Tell us the store and your preferred delivery window.
-        </p>
-      </div>
-
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">2</div>
-        <h3 class="text-lg font-semibold mb-2">We Pick Up</h3>
-        <p class="text-gray-600 text-sm">
-          Driver collects your bagged order from customer service. Our insulated bags keep everything at the right temperature.
-        </p>
-      </div>
-
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">3</div>
-        <h3 class="text-lg font-semibold mb-2">Track Live</h3>
-        <p class="text-gray-600 text-sm">
-          Know exactly when your groceries are arriving. Real-time GPS gives you the ETA.
-        </p>
-      </div>
-
-      <div class="text-center">
-        <div class="text-4xl font-bold text-brand-blue mb-2">4</div>
-        <h3 class="text-lg font-semibold mb-2">Delivered Fresh</h3>
-        <p class="text-gray-600 text-sm">
-          Temperature-controlled delivery. Frozen items stay frozen, cold stays cold, fresh produce stays fresh.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <!-- Grocery Stores -->
-  <section class="bg-gray-50 section-container">
-    <h2>Grocery Stores We Deliver From</h2>
+  <section class="section-container">
 
     <div class="max-w-3xl">
       <p class="text-gray-700 mb-6">
-        We pick up from all major Nanaimo grocery retailers:
+        <strong>Stores:</strong> Save-On-Foods, Thrifty Foods, Country Grocer, London Drugs and others in Nanaimo.
       </p>
-
-      <div class="space-y-4">
-        <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Save-On Foods</h3>
-          <p class="text-gray-600 text-sm">Downtown and north locations. Online orders ready for pickup within 2 hours. Fast delivery guaranteed.</p>
-        </div>
-
-        <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Thrifty Foods</h3>
-          <p class="text-gray-600 text-sm">Multiple Nanaimo locations. We handle fresh produce, deli items, and bulk orders.</p>
-        </div>
-
-        <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-          <h3 class="font-bold mb-2">Other Grocery Stores</h3>
-          <p class="text-gray-600 text-sm">Co-op, London Drugs, specialty grocers. Call for any retailer—we can arrange pickup and delivery.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Real-World Use Cases -->
-  <section class="section-container">
-    <h2>Who Uses Grocery Delivery?</h2>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <div class="card">
-        <h3>Working Parents</h3>
-        <p class="text-gray-600">
-          No time to grocery shop. Order online while at work, we deliver before dinner. Fresh ingredients, less stress.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Seniors & Accessibility</h3>
-        <p class="text-gray-600">
-          Skip the checkout line and crowds. We deliver groceries to your door same-day. No standing in long lines.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Large Families</h3>
-        <p class="text-gray-600">
-          Bulk grocery orders delivered to your home. We handle large loads, save you a trip to the store.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Corporate Offices</h3>
-        <p class="text-gray-600">
-          Stock the breakroom, lunch supplies, refreshments. Bulk grocery orders for employee wellness programs.
-        </p>
-      </div>
     </div>
   </section>
 
   <!-- Pricing -->
   <section class="bg-gray-50 section-container">
-    <h2>Grocery Pickup Pricing</h2>
+    <h2>What It Costs</h2>
 
     <div class="max-w-2xl">
-      <p class="text-gray-700 mb-6">
-        Flat delivery rates. Your grocery order stays the same price—you just pay for the pickup and delivery service.
-      </p>
-
       <div class="bg-white p-6 rounded border border-gray-300 mb-6">
-        <h3 class="font-bold mb-4">Standard Grocery Delivery Rate</h3>
         <ul class="space-y-3 text-gray-700">
-          <li><strong>Local delivery (Nanaimo):</strong> $10 flat rate</li>
-          <li><strong>North end/Parksville:</strong> $14 flat rate</li>
-          <li><strong>Extended area (Duncan/Comox):</strong> $18–$22 (call for quote)</li>
-          <li><strong>Bulk orders (50+ items):</strong> $15 flat rate</li>
-          <li><strong>Same-day rush:</strong> Add $7</li>
+          <li><strong>Nanaimo:</strong> $10 flat</li>
+          <li><strong>Outside Nanaimo:</strong> quoted by distance. Send a request for a price.</li>
         </ul>
       </div>
 
       <p class="text-sm text-gray-600 mb-6">
-        No subscription needed. Pay only when you order. Groceries guaranteed fresh on arrival.
+        <strong>Small print:</strong> we're an independent courier, not part of any grocery chain.
       </p>
 
-      <PhoneCTA text="Get Instant Quote" />
+      <PhoneCTA text="Get a quote" />
     </div>
   </section>
 
   <!-- Quote Form -->
   <QuoteForm />
-
-  <!-- FAQ -->
-  <FAQ title="Grocery Delivery FAQ" faqs={faqs} />
-
-  <!-- B2B CTA -->
-  <B2BCTA />
 </BaseLayout>

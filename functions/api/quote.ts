@@ -101,7 +101,7 @@ export async function onRequest(context: {
     }
 
     // Validate required fields
-    if (!formData.email || !formData.phone || !formData.pickup_location) {
+    if (!formData.email || !formData.pickup_location) {
       return new Response(
         JSON.stringify({
           success: false,
@@ -121,8 +121,8 @@ Package Size: ${formData.package_size || 'Not specified'}
 Needed By: ${formData.needed_by || 'Not specified'}
 
 Contact:
+Name: ${formData.name || 'Not given'}
 Email: ${formData.email}
-Phone: ${formData.phone}
 
 Notes:
 ${formData.notes || 'None'}

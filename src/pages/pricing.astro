@@ -1,20 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import PhoneCTA from '../components/PhoneCTA.astro';
 import SchemaMarkup from '../components/SchemaMarkup.astro';
-import { config } from '../config';
 
-const title = 'Courier Rates in Nanaimo (2026)';
-const description = 'Transparent courier pricing. Same-day delivery, rush service, and route rates. No hidden fees. Get an instant quote online.';
+const title = 'Courier Rates in Nanaimo, BC';
+const description = 'What a courier costs in Nanaimo: a base fee plus distance, with rush and add-on prices listed. Use the calculator, then send a request for a firm quote.';
+
+const outOfTown = [
+  'Parksville and Qualicum Beach',
+  'Ladysmith and Duncan',
+  'Victoria',
+  'Port Alberni',
+  'Courtenay and Comox',
+  'Campbell River',
+];
 ---
 
 <BaseLayout {title} {description}>
   <SchemaMarkup type="PricingTable" data={{ currency: 'CAD', basePrice: '18', perKmPrice: '1.50' }} />
   <PageHero
     word="Pricing"
-    eyebrow="Courier rates"
-    description="Transparent, honest pricing with no surprise fees. Same-day delivery, rush multipliers, and route surcharges are all listed below."
+    h1="Nanaimo Courier Rates"
+    eyebrow="Email us"
+    description="Here's how we price a delivery. Use the calculator for a ballpark, then send a request with the addresses and we'll email you a firm price before anything gets picked up."
+    cta="Get a quote"
   />
 
   <section class="section-container">
@@ -24,213 +33,153 @@ const description = 'Transparent courier pricing. Same-day delivery, rush servic
       <div class="grid md:grid-cols-3 gap-8 text-center">
         <div>
           <div class="text-3xl font-bold text-brand-blue mb-2">$18</div>
-          <p class="text-gray-700">Base Rate</p>
-          <p class="text-xs text-gray-500 mt-1">per pickup/delivery</p>
+          <p class="text-gray-700">Base fee</p>
+          <p class="text-xs text-gray-500 mt-1">per delivery</p>
         </div>
 
         <div>
           <div class="text-3xl font-bold text-brand-blue mb-2">$1.50</div>
-          <p class="text-gray-700">Per Kilometer</p>
-          <p class="text-xs text-gray-500 mt-1">standard delivery</p>
+          <p class="text-gray-700">Distance</p>
+          <p class="text-xs text-gray-500 mt-1">per km</p>
         </div>
 
         <div>
           <div class="text-3xl font-bold text-brand-blue mb-2">$5</div>
-          <p class="text-gray-700">Per Extra Stop</p>
-          <p class="text-xs text-gray-500 mt-1">multi-pickup/dropoff</p>
+          <p class="text-gray-700">Extra stops</p>
+          <p class="text-xs text-gray-500 mt-1">each</p>
         </div>
       </div>
 
       <div class="mt-8 border-t pt-6">
-        <h3 class="font-bold mb-3">Example Calculations</h3>
+        <h3 class="font-bold mb-3">Examples at today's rates</h3>
         <ul class="space-y-2 text-gray-700 text-sm">
-          <li><strong>5 km delivery:</strong> $18 + (5 × $1.50) = <span class="font-bold">$25.50</span></li>
-          <li><strong>15 km delivery:</strong> $18 + (15 × $1.50) = <span class="font-bold">$40.50</span></li>
-          <li><strong>25 km delivery:</strong> $18 + (25 × $1.50) = <span class="font-bold">$55.50</span></li>
-          <li><strong>3-stop pickup circuit:</strong> $18 × 3 + (20 km × $1.50) = <span class="font-bold">$84</span></li>
+          <li><strong>Short run in town (5 km):</strong> <span class="font-bold">$25.50</span></li>
+          <li><strong>Across Nanaimo (15 km):</strong> <span class="font-bold">$40.50</span></li>
+          <li><strong>End to end of the city (25 km):</strong> <span class="font-bold">$55.50</span></li>
         </ul>
       </div>
     </div>
   </section>
 
   <section class="bg-gray-50 section-container">
-    <h2>Service Add-Ons & Multipliers</h2>
+    <h2>Add-Ons</h2>
 
     <div class="grid md:grid-cols-2 gap-6 mb-12">
       <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-3">Rush / Hot-Shot</h3>
+        <h3 class="font-bold mb-3">Rush or hot-shot</h3>
         <ul class="space-y-2 text-gray-700 text-sm">
-          <li>+50% of standard rate (urgent same-day)</li>
-          <li>+100% for under-1-hour emergency</li>
-          <li>Minimum rush charge: $50</li>
+          <li>+50% of the standard rate</li>
         </ul>
       </div>
 
       <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-3">Temperature Control</h3>
+        <h3 class="font-bold mb-3">Court filing in Nanaimo</h3>
         <ul class="space-y-2 text-gray-700 text-sm">
-          <li>+$5 (ice packs)</li>
-          <li>+$10 (refrigerated)</li>
-          <li>+$15 (frozen/dry ice)</li>
-        </ul>
-      </div>
-
-      <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-3">After-Hours Service</h3>
-        <ul class="space-y-2 text-gray-700 text-sm">
-          <li>+$25 (evenings 6–10 PM)</li>
-          <li>+$50 (night/overnight 10 PM–7 AM)</li>
-          <li>+$75 (weekends/holidays)</li>
-        </ul>
-      </div>
-
-      <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-3">Specialty Services</h3>
-        <ul class="space-y-2 text-gray-700 text-sm">
-          <li>Chain-of-custody: +$20</li>
-          <li>Court filing: flat $35</li>
-          <li>Proof of filing: +$10</li>
+          <li>$35 flat</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section class="bg-gray-50 section-container">
-    <h2>Route-Specific Surcharges</h2>
+    <h2>Out-of-Town Runs</h2>
 
     <div class="max-w-3xl">
       <p class="text-gray-700 mb-6">
-        Longer routes and ferry crossings add predictable surcharges:
+        Runs out of Nanaimo are quoted by distance. Send a request with your addresses and we'll email you a price.
       </p>
 
       <div class="space-y-4">
-        <div class="bg-white p-6 rounded">
-          <h3 class="font-bold mb-2">Ferry Crossing</h3>
-          <p class="text-gray-700">+$25 (Nanaimo ↔ Victoria)</p>
-        </div>
-
-        <div class="bg-white p-6 rounded">
-          <h3 class="font-bold mb-2">Island Routes (Comox/Campbell River)</h3>
-          <p class="text-gray-700">+50% mileage rate (fuel/distance factor)</p>
-        </div>
-
-        <div class="bg-white p-6 rounded">
-          <h3 class="font-bold mb-2">Port Alberni (Forestry Deliveries)</h3>
-          <p class="text-gray-700">Base $35 + $2.00/km (mountain route premium)</p>
-        </div>
+        {outOfTown.map((town) => (
+          <div class="bg-white p-6 rounded">
+            <h3 class="font-bold mb-2">From Nanaimo to {town}</h3>
+            <p class="text-gray-700">Quoted by distance</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="section-container">
-    <h2>Scheduled Route Pricing (Volume Discount)</h2>
+    <h2>Regular Routes</h2>
 
     <div class="max-w-3xl">
       <p class="text-gray-700 mb-6">
-        Daily or weekly recurring routes get flat monthly rates, 30–50% cheaper than one-off same-day:
+        Send us your stops and how often you ship, and we'll put a price together.
       </p>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-gray-50 p-6 rounded">
-          <h3 class="font-bold mb-3">Daily Route (5 days/week)</h3>
-          <p class="text-lg font-bold text-brand-blue">$80–$120/day</p>
-          <p class="text-sm text-gray-600 mt-2">Typical Nanaimo route with 3–5 stops. Includes dedicated driver.</p>
+          <h3 class="font-bold mb-3">Daily route</h3>
+          <p class="text-sm text-gray-600 mt-2">5 days a week</p>
         </div>
 
         <div class="bg-gray-50 p-6 rounded">
-          <h3 class="font-bold mb-3">Weekly Route (1–2x/week)</h3>
-          <p class="text-lg font-bold text-brand-blue">$150–$250/run</p>
-          <p class="text-sm text-gray-600 mt-2">Single run, multi-stop circuit. Fixed monthly invoice.</p>
+          <h3 class="font-bold mb-3">Weekly route</h3>
+          <p class="text-sm text-gray-600 mt-2">Priced per run</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-gray-50 section-container">
-    <h2>What's NOT Included (No Hidden Fees)</h2>
-
-    <ul class="max-w-3xl space-y-2 text-gray-700">
-      <li class="flex gap-3">
-        <span class="text-brand-blue font-bold">✓</span>
-        <span><strong>No fuel surcharge.</strong> Price is all-in—we absorb gas volatility.</span>
-      </li>
-      <li class="flex gap-3">
-        <span class="text-brand-blue font-bold">✓</span>
-        <span><strong>No administrative fee.</strong> Quote includes dispatch and tracking.</span>
-      </li>
-      <li class="flex gap-3">
-        <span class="text-brand-blue font-bold">✓</span>
-        <span><strong>No minimum charge.</strong> $18 base is our floor—no fake "order minimum."</span>
-      </li>
-      <li class="flex gap-3">
-        <span class="text-brand-blue font-bold">✓</span>
-        <span><strong>No rush fee for on-time delivery.</strong> We hit your deadline—that's expected.</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section-container">
-    <h2>How to Get Your Exact Quote</h2>
+  <section id="quote" class="section-container">
+    <h2>Calculator</h2>
 
     <div class="max-w-2xl">
-      <p class="text-gray-700 mb-6">
-        Use the calculator below or call us for a real-time quote:
-      </p>
-
       <div class="bg-gray-50 p-8 rounded border border-gray-300">
-        <p class="text-sm text-gray-600 mb-4">
-          Quick estimate: Base ($18) + Distance (km × rate) + Add-ons = Your Price
-        </p>
-
         <div class="space-y-4">
           <div>
-            <label class="block text-sm font-semibold mb-1">Approximate Distance (km)</label>
-            <input type="number" id="distance" placeholder="10" class="form-input" />
+            <label for="distance" class="block text-sm font-semibold mb-1">Distance in km</label>
+            <input type="number" id="distance" placeholder="10" min="0" class="form-input" />
           </div>
 
           <div>
-            <label class="block text-sm font-semibold mb-1">Service Type</label>
+            <label for="service" class="block text-sm font-semibold mb-1">Type of delivery</label>
             <select id="service" class="form-input">
-              <option value="standard">Standard Same-Day</option>
-              <option value="rush">Rush/Hot-Shot (+50%)</option>
-              <option value="oversized">Oversized Item (+$17 base)</option>
+              <option value="standard">Standard same-day</option>
+              <option value="rush">Rush</option>
+              <option value="bulky">Bulky item</option>
             </select>
           </div>
 
           <div id="result" class="bg-white p-4 rounded border border-gray-300 text-lg font-bold text-brand-blue hidden">
-            Estimated Cost: <span id="cost">$0</span>
+            Estimated price: <span id="cost">$0</span>
           </div>
         </div>
 
         <p class="text-xs text-gray-500 mt-6">
-          This is an estimate. Submit a quote for exact pricing based on your exact addresses and service needs.
+          This is a ballpark. Send a request with your addresses for a firm price.
         </p>
       </div>
 
       <div class="mt-8">
-        <PhoneCTA text="Get Exact Quote" />
+        <a href="/contact/" class="cta-button">Get my exact price</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const distanceInput = document.getElementById('distance');
-  const serviceSelect = document.getElementById('service');
+  const distanceInput = document.getElementById('distance') as HTMLInputElement | null;
+  const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
   const resultDiv = document.getElementById('result');
   const costSpan = document.getElementById('cost');
 
   function calculatePrice() {
+    if (!distanceInput || !serviceSelect || !resultDiv || !costSpan) return;
+
     const distance = parseFloat(distanceInput.value) || 0;
     const service = serviceSelect.value;
 
-    let base = 18;
-    let rate = 1.50;
-
-    if (service === 'oversized') {
-      base = 35;
-      rate = 2.00;
+    if (service === 'bulky') {
+      // No published bulky rate: send the visitor to a request instead of showing a number
+      costSpan.textContent = 'priced by size. Send a request for a price.';
+      resultDiv.classList.remove('hidden');
+      return;
     }
+
+    const base = 18;
+    const rate = 1.5;
 
     let total = base + distance * rate;
 
@@ -242,6 +191,6 @@ const description = 'Transparent courier pricing. Same-day delivery, rush servic
     resultDiv.classList.remove('hidden');
   }
 
-  distanceInput.addEventListener('input', calculatePrice);
-  serviceSelect.addEventListener('change', calculatePrice);
+  distanceInput?.addEventListener('input', calculatePrice);
+  serviceSelect?.addEventListener('change', calculatePrice);
 </script>

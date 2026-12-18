@@ -5,7 +5,7 @@ import QuoteForm from '../../components/QuoteForm.astro';
 import { config } from '../../config';
 
 const title = 'Same-Day Delivery Cutoff Times';
-const description = 'Why ferry schedules and geography set real deadlines for same-day courier service. Nanaimo to Victoria, Comox, and beyond.';
+const description = 'Why same-day courier cutoffs exist, what they are in Nanaimo, and how distance, the Malahat and winter roads change the picture.';
 const date = '2026-01-15';
 ---
 
@@ -15,86 +15,63 @@ const date = '2026-01-15';
   <article class="section-container prose prose-invert prose-lg max-w-3xl">
 
     <p>
-      "Can you deliver to Victoria same-day?" If you've ever asked a courier that question at 2 PM on a weekday, you've hit the timing wall. The answer isn't just "maybe"—it's determined by geography, ferry schedules, and whether you understand how Vancouver Island logistics actually works.
+      "Can you get this to Victoria today?" Ask that at 9 in the morning and the answer is easy. Ask it at 4 in the afternoon and it gets harder. That's what a cutoff time is: the latest point where a driver can still pick up, drive the distance and drop off before the day ends.
     </p>
 
     <h2>Why Cutoff Times Aren't Arbitrary</h2>
 
     <p>
-      Most businesses think cutoff times are just the courier being picky. They're not. Every cutoff time maps to a real constraint:
+      A cutoff isn't the courier being picky. Each one comes from something real:
     </p>
 
     <ul>
-      <li><strong>Ferry schedule:</strong> Nanaimo to Victoria requires a ferry crossing. Sailings run every 1–2 hours. A 10 AM pickup + 1 hour to Departure Bay + ferry wait + sailing time + drive to Victoria = 3–4 hour total. Order after 10 AM? You miss the 11 AM or noon ferry and your delivery slips to evening or next day.</li>
-      <li><strong>Driver availability:</strong> A single driver can only cover so much distance before the workday ends. If they're already committed to a 3:30 PM Parksville run, a 4 PM Victoria pickup isn't happening same-day.</li>
-      <li><strong>Malahat conditions:</strong> The mountain highway between Nanaimo and Victoria closes 5–10 days per year in winter. Ferry becomes the only option, and winter sailing schedules differ. Earlier cutoffs apply in winter.</li>
+      <li><strong>Distance:</strong> Parksville is a short hop. Courtenay, Port Alberni and Victoria are each a solid drive each way. The further the drop, the less afternoon is left to do it in.</li>
+      <li><strong>Driver time:</strong> A driver can only cover so much road before the working day ends. A late booking has to fit around runs already on the board.</li>
+      <li><strong>Roads:</strong> Victoria is down the Malahat on Highway 1, with no ferry involved. When the Malahat closes, the detour is the Mill Bay ferry, which adds time and can push a run to the next day. Highway 4 to Port Alberni and the Malahat both slow down in snow and ice.</li>
     </ul>
 
-    <h2>Nanaimo Same-Day Cutoff Times (Actual)</h2>
+    <h2>Our Same-Day Cutoffs</h2>
 
     <div class="bg-gray-50 p-6 rounded my-6">
-      <p><strong>Nanaimo Local (Parksville/Qualicum):</strong> 3 PM weekdays</p>
-      <p class="text-sm text-gray-600 mt-2">Shortest route. 30–45 minutes. Even a 3:30 PM order might make it if driver is close.</p>
-
-      <p class="mt-4"><strong>Nanaimo to Comox Valley:</strong> 12 PM (noon) weekdays</p>
-      <p class="text-sm text-gray-600 mt-2">Highway 19 north, 1.5–2 hours. Afternoon pickups push to evening delivery or next-day.</p>
-
-      <p class="mt-4"><strong>Nanaimo to Victoria (Ferry):</strong> 10 AM weekdays, 9 AM Friday</p>
-      <p class="text-sm text-gray-600 mt-2">Ferry crossings after noon get congested. A 10 AM order gets the 11 AM ferry; anything after 10 AM risks the 1 PM sailing (arrives Victoria 4–5 PM) or next-day.</p>
-
-      <p class="mt-4"><strong>Nanaimo to Port Alberni:</strong> 1 PM weekdays</p>
-      <p class="text-sm text-gray-600 mt-2">Mountain route, 1.5 hours. Early cutoff due to afternoon mountain traffic.</p>
+      <p><strong>Monday to Thursday:</strong> book by {config.sameDay.cutoffWeekday}</p>
+      <p class="mt-2"><strong>Friday:</strong> book by {config.sameDay.cutoffFriday}</p>
+      <p class="mt-2"><strong>Saturday and Sunday:</strong> book by {config.sameDay.cutoffWeekend}</p>
+      <p class="text-sm text-gray-600 mt-4">These apply across Nanaimo and on our out-of-town routes. For the longer runs (Comox Valley, Port Alberni, Victoria), the earlier you book, the better.</p>
     </div>
 
-    <h2>Why Friday Cutoffs Are Earlier</h2>
+    <h2>Why Friday Is Earlier</h2>
 
     <p>
-      Fridays have the hardest cutoffs. Victoria ferry traffic peaks 11 AM–1 PM. A driver who makes the 11 AM ferry from Nanaimo will clear Victoria by 3 PM. After 10 AM pickup? Next ferry might be 1 PM (arrives 4 PM, close to evening), and return to Nanaimo is delayed. Drivers switch to evening pickups or Friday is done.
+      Friday afternoons are busy on every highway on the Island, and the working day ends the same as any other. An earlier cutoff keeps Friday runs from turning into Friday night runs.
     </p>
 
-    <p>
-      Same applies to weekend ordering: Saturday 10 AM cutoff for Parksville, 11 AM for Comox, 9 AM for Victoria. Sunday mornings? Expect next-day delivery.
-    </p>
-
-    <h2>What Happens if You Miss Cutoff?</h2>
+    <h2>What Happens if You Miss the Cutoff?</h2>
 
     <p>
-      Call and ask. Sometimes a driver is positioned well and can rush-pick late. Rush surcharge applies (+50%), but it might still be same-day. Depends on:
+      Send the request anyway. If a driver is free and close by, it may still go today as a rush run (rush adds 50%). If not, it goes first thing the next morning. It depends on:
     </p>
 
     <ul>
-      <li>Whether a driver is free in your area</li>
-      <li>Ferry schedules (if island route)</li>
-      <li>Destination (local is more flexible than remote)</li>
+      <li>Whether a driver is free near your pickup</li>
+      <li>How far it's going</li>
+      <li>Road conditions on the day</li>
     </ul>
 
     <p>
-      But don't count on it. Plan ahead. Order by published cutoff and know your delivery will arrive same-day.
+      Don't count on a late save, though. Booking before the cutoff is the only sure way to get same-day.
     </p>
 
-    <h2>Ferry Schedules: The Hidden Variable</h2>
-
-    <p>
-      If you're ordering Nanaimo–Victoria and the ferry has a sailing in the next 30 minutes, your driver can make it. If the next sailing is 90 minutes away, you've just lost 90 minutes of your delivery window. Winter sailing schedules are sparser; cutoffs shift earlier.
-    </p>
-
-    <p>
-      This is why professional couriers monitor ferry status in real-time. A weather delay on the 11 AM crossing might cascade your entire 3 PM delivery to evening.
-    </p>
-
-    <h2>TL;DR: When to Order for Same-Day</h2>
+    <h2>Short Version: When to Book for Same-Day</h2>
 
     <ul>
-      <li><strong>Nanaimo local:</strong> Order by 3 PM any weekday</li>
-      <li><strong>To Comox:</strong> Order by noon</li>
-      <li><strong>To Victoria:</strong> Order by 10 AM (9 AM Friday)</li>
-      <li><strong>To Port Alberni:</strong> Order by 1 PM</li>
-      <li><strong>Weekends:</strong> Plan for next-day. Sunday is worst.</li>
-      <li><strong>Winter:</strong> Order earlier. Mountain and ferry delays are real.</li>
+      <li><strong>Weekdays:</strong> by {config.sameDay.cutoffWeekday} ({config.sameDay.cutoffFriday} on Friday)</li>
+      <li><strong>Weekends:</strong> by {config.sameDay.cutoffWeekend}</li>
+      <li><strong>Long runs:</strong> book in the morning if you can</li>
+      <li><strong>Winter:</strong> book earlier. Snow on the Malahat or Highway 4 slows everything down.</li>
     </ul>
 
     <p>
-      Order outside these windows? Submit a quote request and ask. Rush service might make it work. But understand: cutoff times aren't bureaucracy—they're physics and geography.
+      Outside these windows? Send a quote request and ask. A rush run might still make it.
     </p>
   </article>
 

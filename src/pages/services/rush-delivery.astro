@@ -7,146 +7,99 @@ import SchemaMarkup from '../../components/SchemaMarkup.astro';
 import FAQ from '../../components/FAQ.astro';
 import { config } from '../../config';
 
-const title = 'Rush & Hot-Shot Delivery Nanaimo';
-const description = 'Emergency rush delivery for time-critical shipments. Hot-shot courier, priority dispatch, dedicated driver. Same-day or next-day across Vancouver Island.';
+const title = 'Rush & Hot-Shot Courier in Nanaimo';
+const description = 'When end of day is too late. Rush and hot-shot courier in Nanaimo and across the Island: one driver, picked up and taken straight there. Request a quote.';
 
 const faqs = [
-  { q: 'How fast can you really pick up?', a: "If we have a driver available in your area, 15 minutes. If it's a slower period, 30 minutes is typical. Submit a quote for real-time pickup estimate." },
-  { q: 'Can I track my hot-shot in real time?', a: 'Yes. We send you a link—see driver location, ETA, and completion status live on your phone.' },
-  { q: 'What if I book a rush and change my mind?', a: "Cancellation within 5 minutes: no charge. After 5 minutes: 50% of quoted rush rate (because we're holding a driver). After pickup: full charge." },
-  { q: 'Do you do hot-shot across ferry routes?', a: 'Yes. We factor ferry wait times and sailing schedules. Nanaimo to Victoria hot-shot is common. Submit a quote for ferry-route rush details.' },
+  { q: 'How fast can you pick up?', a: "Put the deadline on the form and we'll tell you if we can make it." },
 ];
 ---
 
 <BaseLayout {title} {description}>
-  <SchemaMarkup type="Service" data={{ serviceName: 'Rush & Hot-Shot Delivery', description }} />
+  <SchemaMarkup type="Service" data={{ serviceName: 'Rush & Hot-Shot Courier', description }} />
 
   <PageHero
     word="Rush"
+    h1="Rush and Hot-Shot Courier in Nanaimo"
     eyebrow="Rush & hot-shot"
-    description="Emergency courier for time-critical shipments across Vancouver Island. Priority dispatch, dedicated driver if needed — under an hour when it counts."
+    description="A rush job doesn't wait in line with other deliveries. One driver picks it up and drives it straight to where it's going. It's the service for the part a shop needs before noon or the papers that have to be signed today."
+    cta="Get a quote"
   />
 
   <section class="section-container">
-    <h2>What Is Hot-Shot Delivery?</h2>
+    <h2>What a Hot-Shot Is</h2>
 
     <p class="text-lg text-gray-700 max-w-3xl mb-8">
-      Hot-shot courier means your shipment is <strong>the priority</strong>. We don't batch it with other deliveries. One driver, one vehicle, your cargo gets full attention from pickup to dropoff.
+      A dedicated run. No other stops on the way, no batching. It costs more than standard same-day because the vehicle is yours for that trip.
     </p>
-
-    <div class="grid md:grid-cols-3 gap-6 mb-12">
-      <div class="card">
-        <h3 class="text-brand-blue mb-3">Guaranteed Pickup</h3>
-        <p>We pick you up within 15 minutes. No waiting for the next route—your shipment goes now.</p>
-      </div>
-
-      <div class="card">
-        <h3 class="text-brand-blue mb-3">Direct Route</h3>
-        <p>No other stops. Straight from your location to the destination via the fastest route.</p>
-      </div>
-
-      <div class="card">
-        <h3 class="text-brand-blue mb-3">Real-Time Tracking</h3>
-        <p>Live GPS. You see exactly where your driver is and when they'll arrive—to the minute.</p>
-      </div>
-    </div>
   </section>
 
   <section class="bg-gray-50 section-container">
-    <h2>Hot-Shot Delivery Times</h2>
+    <h2>Typical Drive Times from Nanaimo</h2>
+
+    <p class="text-gray-700 mb-8">
+      Actual times depend on traffic and weather.
+    </p>
 
     <div class="max-w-3xl space-y-4">
       <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-2">Under 1 Hour (Nanaimo Local)</h3>
-        <p class="text-gray-700">Call dispatch. We'll confirm with a dedicated driver in minutes. Premium rush rate applies.</p>
+        <h3 class="font-bold mb-2">Across Nanaimo</h3>
+        <p class="text-gray-700">Usually under an hour from pickup</p>
       </div>
 
       <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-2">Same Day (Nanaimo to Comox/Parksville)</h3>
-        <p class="text-gray-700">Order by noon for same-day delivery. Ferry scheduling built in. 2–3 hours typical.</p>
+        <h3 class="font-bold mb-2">Parksville and Qualicum Beach</h3>
+        <p class="text-gray-700">About 30 to 40 minutes of driving</p>
       </div>
 
       <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-2">Same Day (Nanaimo to Victoria)</h3>
-        <p class="text-gray-700">Order by 10 AM for same-day delivery via ferry or highway. 3–4 hours typical.</p>
+        <h3 class="font-bold mb-2">Duncan</h3>
+        <p class="text-gray-700">About 50 minutes</p>
       </div>
 
       <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
-        <h3 class="font-bold mb-2">Next Day (Vancouver Island to BC Interior)</h3>
-        <p class="text-gray-700">Beyond the Island? We partner with regional couriers for guaranteed next-day service.</p>
+        <h3 class="font-bold mb-2">Victoria</h3>
+        <p class="text-gray-700">About 1.5 to 2 hours</p>
+      </div>
+
+      <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
+        <h3 class="font-bold mb-2">Port Alberni</h3>
+        <p class="text-gray-700">About 1 hour 15 minutes</p>
+      </div>
+
+      <div class="bg-white p-6 rounded border-l-4 border-brand-blue">
+        <h3 class="font-bold mb-2">Courtenay and Comox</h3>
+        <p class="text-gray-700">About 1 hour 15 minutes</p>
       </div>
     </div>
   </section>
 
   <section class="section-container">
-    <h2>Real Hot-Shot Scenarios</h2>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <div>
-        <h3 class="font-bold mb-3">Legal Emergency</h3>
-        <p class="text-gray-700">
-          Court filing deadline in 2 hours. Judge's chambers need a document signed by your client across town. We pick up, deliver, and get your proof of delivery back to you before the cutoff.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="font-bold mb-3">Medical Specimen</h3>
-        <p class="text-gray-700">
-          Lab result needed ASAP. Specimen requires temperature control. We've got insulated containers and drivers trained in chain-of-custody. Delivery in 45 minutes.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="font-bold mb-3">Manufacturing Part</h3>
-        <p class="text-gray-700">
-          Production line down. You need a replacement bearing from a supplier across the island. 1-hour rush pickup and delivery gets your shop back online.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="font-bold mb-3">Client Event</h3>
-        <p class="text-gray-700">
-          Event starts in 3 hours. Vendor hasn't delivered signage. We rush-pick from the print shop and deliver to your venue on time.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-gray-50 section-container">
-    <h2>Hot-Shot Pricing</h2>
+    <h2>What It Costs</h2>
 
     <div class="max-w-2xl">
-      <p class="text-gray-700 mb-6">
-        Rush delivery costs more because we're dedicating a vehicle and driver to your shipment. Here's what to expect:
-      </p>
-
       <div class="bg-white p-6 rounded border border-gray-300 mb-6 space-y-3">
         <div class="pb-3 border-b">
-          <h3 class="font-bold mb-1">Rush Multiplier</h3>
-          <p class="text-lg text-brand-blue font-semibold">+50% to +100% of standard rate</p>
-          <p class="text-sm text-gray-600">Depends on timing urgency and distance.</p>
+          <h3 class="font-bold mb-1">Standard Rate</h3>
+          <p class="text-lg text-brand-blue font-semibold">$18 base plus $1.50 per km</p>
         </div>
 
         <div class="pb-3 border-b">
-          <h3 class="font-bold mb-1">Minimum Rush Charge</h3>
-          <p class="text-lg text-brand-blue font-semibold">$50</p>
-          <p class="text-sm text-gray-600">Any hot-shot dispatch, no matter how close.</p>
+          <h3 class="font-bold mb-1">Rush Surcharge</h3>
+          <p class="text-lg text-brand-blue font-semibold">+50% of the standard rate</p>
         </div>
 
         <div>
-          <h3 class="font-bold mb-1">After-Hours Surcharge</h3>
-          <p class="text-lg text-brand-blue font-semibold">+$25 evenings, +$50 nights/weekends</p>
-          <p class="text-sm text-gray-600">On top of rush rate for late-night emergency.</p>
+          <h3 class="font-bold mb-1">Hours</h3>
+          <p class="text-gray-700">Monday to Friday 7 AM to 6 PM, Saturday and Sunday 8 AM to 4 PM</p>
         </div>
       </div>
 
-      <p class="text-sm text-gray-600 mb-6">
-        Example: 5 km same-day rush = base $18 + (5 km × $1.50) + 50% rush = ~$32. One-hour emergency adds another $50+ depending on driver availability.
-      </p>
+      <PhoneCTA text="Get a quote" />
     </div>
   </section>
 
-  <QuoteForm />
+  <FAQ title="Rush and Hot-Shot FAQ" faqs={faqs} />
 
-  <FAQ title="FAQ: Hot-Shot & Rush Delivery" faqs={faqs} />
+  <QuoteForm />
 </BaseLayout>
