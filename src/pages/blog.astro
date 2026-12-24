@@ -7,6 +7,30 @@ const description = 'Read about courier services, same-day delivery tips, and lo
 
 const posts = [
   {
+    title: 'What a Courier Costs in Nanaimo',
+    slug: 'courier-cost-nanaimo',
+    date: '2026-12-24',
+    excerpt: 'What a same-day courier actually costs here — the $18 base, the per-kilometre rate, and worked examples straight off the rate card.',
+  },
+  {
+    title: 'Local Delivery for Your Nanaimo Business',
+    slug: 'local-delivery-nanaimo-business',
+    date: '2026-12-24',
+    excerpt: 'Same-day local delivery for a Nanaimo shop or online store: what it costs, and when a scheduled route beats booking each trip.',
+  },
+  {
+    title: 'IKEA Delivery to Nanaimo Without a Truck',
+    slug: 'ikea-delivery-nanaimo',
+    date: '2026-12-24',
+    excerpt: 'No IKEA store on the Island. Here\'s the truck-and-ferry math versus having a courier bring your order to the door.',
+  },
+  {
+    title: 'Getting Medical Samples Across Nanaimo',
+    slug: 'medical-courier-nanaimo',
+    date: '2026-12-24',
+    excerpt: 'Moving lab samples across Nanaimo: who\'s responsible for packaging under the TDG rules, and why the Malahat sets the timing to Victoria.',
+  },
+  {
     title: 'Same-Day Delivery on Vancouver Island: How Cutoff Times Actually Work',
     slug: 'same-day-delivery-cutoff-times',
     date: '2026-01-15',
@@ -51,7 +75,7 @@ const posts = [
             </a>
           </h2>
           <p class="text-sm text-gray-500 mb-4">
-            {new Date(post.date).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
+            {new Date(post.date + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
           <p class="text-gray-700 mb-4">
             {post.excerpt}

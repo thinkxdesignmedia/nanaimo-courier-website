@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Getting Medical Samples Across Nanaimo';
+const description = 'How a medical courier in Nanaimo moves lab samples and medical items: who is responsible for packaging, what the rules cover, and local timing.';
+const date = '2026-12-24';
+
+const faqs = [
+  { q: 'Who is responsible for packaging a medical specimen?', a: 'The shipper is. Under Transport Canada\'s Transportation of Dangerous Goods rules, the clinic or lab sending a specimen is responsible for classifying it and packaging it correctly — for most routine diagnostic samples that means the UN3373 "Biological Substance, Category B" standard and P650 packaging. A courier moves the sealed package; it does not classify or repackage what\'s inside.' },
+  { q: 'Can you keep a sample cold on the way?', a: 'Temperature control is available as an add-on — ice packs, refrigerated, or frozen with dry ice. You tell us the range the sample needs to stay in when you book and pack it accordingly on your end, and we price the add-on with your quote.' },
+  { q: 'How long does it take to reach a lab?', a: 'Local Nanaimo runs are quick. A Victoria lab is a drive down Highway 1 over the Malahat — both cities are on Vancouver Island, so there\'s no ferry on a normal run — and a Malahat closure or backup can add time. We\'ll give you a realistic window for the specific route when you send the pickup and dropoff; we don\'t promise a clock time we can\'t control.' },
+  { q: 'Do you provide chain-of-custody documentation?', a: 'Chain-of-custody documentation is available as an add-on for specimens that need a documented handoff trail — a record of who had the package and when. Ask for it when you book and we\'ll include it in the quote.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Guide" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Getting Medical Samples Across Nanaimo', url: '/blog/medical-courier-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      When a clinic needs a specimen at a lab the same day, a medical courier in Nanaimo moves it door to door. What trips people up isn't the driving — it's the rules around what's being moved, and who's responsible for what. Here's the plain version: what the regulations cover, who handles packaging, and how local timing actually works.
+    </p>
+
+    <h2>What a medical courier does, and what it doesn't</h2>
+
+    <p>
+      A courier picks up a sealed package and delivers it. It can keep the package at a set temperature range and document the handoff. What it does not do is classify your specimen or decide how it should be packed — that part sits with the clinic or lab sending it, and for good reason: they know what's inside.
+    </p>
+
+    <p>
+      That split matters because moving diagnostic samples is regulated transport, not an ordinary parcel drop.
+    </p>
+
+    <h2>Who's responsible for packaging</h2>
+
+    <p>
+      Under Transport Canada's <a href="https://tc.canada.ca/en/dangerous-goods/transportation-dangerous-goods-program" rel="nofollow">Transportation of Dangerous Goods</a> (TDG) rules, the shipper — the clinic, lab, or practice sending the sample — is responsible for classifying it and packaging it to the right standard. For most routine diagnostic specimens, that's the <strong>UN3373 "Biological Substance, Category B"</strong> classification, moved under packaging instruction <strong>P650</strong>: a leak-proof primary container, a leak-proof secondary container with absorbent material, and a rigid outer box marked with the UN3373 diamond.
+    </p>
+
+    <p>
+      The <a href="http://www.bccdc.ca/" rel="nofollow">BC Centre for Disease Control</a> publishes specimen collection and submission guidance for BC labs along the same lines. The short version: the sender packs and labels to standard, and the courier moves the finished package. If you're not sure which category your specimen falls under, that's a question for your lab, not your driver.
+    </p>
+
+    <h2>Temperature and documentation</h2>
+
+    <p>
+      Some samples have to stay in a temperature range, and that's an add-on rather than a guess. Temperature control comes in a few steps — ice packs, refrigerated, or frozen with dry ice — and is priced with your quote. You pack the sample for the range it needs; the add-on covers keeping it there in transit.
+    </p>
+
+    <p>
+      For specimens that need a documented handoff trail, chain-of-custody documentation is available as an add-on. You get a record of who had the package and when, from pickup to dropoff. Ask for either when you book and both land on your quote.
+    </p>
+
+    <h2>Local timing: the Malahat is the variable</h2>
+
+    <p>
+      Within Nanaimo, a specimen run is short and predictable. A sample heading to a lab in Victoria is a drive down Highway 1 over the Malahat — both cities are on Vancouver Island, so there's no ferry on a normal run. What moves the timing is the Malahat itself: a closure or a backup can add time, and the Mill Bay ferry is only a detour if the highway is shut. Our <a href="/routes/nanaimo-victoria/">Nanaimo to Victoria route</a> page lays out the realistic windows.
+    </p>
+
+    <p>
+      We'll give you an honest window for the specific pickup and dropoff when you book. What we won't do is promise a clock time that depends on traffic or a Malahat closure we don't control.
+    </p>
+
+    <h2>Before you book a specimen run</h2>
+
+    <ul>
+      <li>Confirm the specimen's classification and packaging with your lab, and pack it to standard.</li>
+      <li>Note the temperature range it has to stay in, if any.</li>
+      <li>Flag whether you need chain-of-custody documentation.</li>
+      <li>Have the pickup and lab dropoff addresses and a contact at each end.</li>
+    </ul>
+
+    <p>
+      With those in hand, a quote and a realistic delivery window come back quickly. See our <a href="/services/medical-courier/">medical courier service</a> for the full picture.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Shipper responsibility and classification: <a href="https://tc.canada.ca/en/dangerous-goods/transportation-dangerous-goods-program" rel="nofollow">Transport Canada — Transportation of Dangerous Goods</a>.</li>
+      <li>UN3373 Category B / P650 packaging standard: Transport Canada TDG and ICAO/IATA Packing Instruction 650 (industry standard for biological substances, Category B).</li>
+      <li>BC specimen collection and submission guidance: <a href="http://www.bccdc.ca/" rel="nofollow">BC Centre for Disease Control</a>.</li>
+      <li>Standard rates: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Medical courier FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

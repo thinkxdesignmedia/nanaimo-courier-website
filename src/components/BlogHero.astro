@@ -39,7 +39,7 @@ const articleSchema = {
     <h1 class="font-display font-bold text-white text-4xl md:text-5xl mb-4" style="letter-spacing: -0.02em">{title}</h1>
     {date && (
       <p class="text-sm text-gray-400">
-        Published {new Date(date).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
+        Published {new Date(date + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
       </p>
     )}
   </div>

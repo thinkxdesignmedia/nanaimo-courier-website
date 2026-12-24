@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'What a Courier Costs in Nanaimo';
+const description = 'What a same-day courier costs in Nanaimo: the base rate, per-kilometre charges, rush pricing, and how to get an exact quote.';
+const date = '2026-12-24';
+
+const faqs = [
+  { q: 'How much does same-day delivery cost in Nanaimo?', a: 'A standard same-day run starts at an $18 base plus $1.50 per kilometre, so a short cross-town trip of about 5 km works out to roughly $25.50. Extra stops, rush timing, and out-of-town routes change the price from there. For a firm number, send the pickup and dropoff and get a quote.' },
+  { q: 'Why don\'t couriers just post one flat price?', a: 'Because no two runs are the same. Distance, the number of stops, how fast you need it, and whether it\'s a longer out-of-town route all move the price. We publish the rate card so the math is in the open, then quote each job from it.' },
+  { q: 'Is a courier cheaper than Canada Post or Purolator?', a: 'For an urgent, local, same-day delivery, a courier is usually the better deal and far faster. For non-urgent parcels going across the province, the big carriers are cheaper. The honest answer depends on how fast it has to get there.' },
+  { q: 'Do you add a fuel surcharge or a minimum order fee?', a: 'No. There\'s no fuel surcharge, no administrative fee, and no fake order minimum. The $18 base is the floor, and the quote you get includes dispatch and tracking.' },
+  { q: 'How much more does rush or hot-shot delivery cost?', a: 'Rush adds 50% to the standard rate for an urgent same-day run. You\'re paying for priority dispatch and a direct route, not extra distance.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Pricing" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'What a Courier Costs in Nanaimo', url: '/blog/courier-cost-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Here's what a same-day courier actually costs in Nanaimo, with the math in the open. A standard run starts at an <strong>$18 base plus $1.50 per kilometre</strong>, so most cross-town trips land somewhere between $25 and $40. Rush timing, extra stops, and out-of-town routes change it from there. The rest comes down to distance and how fast you need it.
+    </p>
+
+    <p>
+      Most couriers quote by the job and never post a number, so comparing prices means collecting quotes one at a time. We'd rather show the rate card and let you do the arithmetic yourself. Everything below comes straight from our <a href="/pricing/">Nanaimo courier rate card</a>.
+    </p>
+
+    <h2>How courier pricing works here</h2>
+
+    <p>
+      Three things make up a standard <a href="/services/same-day-delivery/">same-day delivery</a> price: a flat base, a per-kilometre rate, and a small charge for each additional stop.
+    </p>
+
+    <ul>
+      <li><strong>$18 base</strong> per pickup-and-delivery.</li>
+      <li><strong>$1.50 per kilometre</strong> on the route the driver actually drives.</li>
+      <li><strong>$5 per extra stop</strong> if you're chaining several pickups or dropoffs together.</li>
+    </ul>
+
+    <p>
+      That's the whole formula for a standard run. Distance is measured on the real route, not a straight line on a map, so a trip that has to loop around Long Lake or wait out the Terminal Avenue lights bills on the road it takes.
+    </p>
+
+    <h2>What changes the cost of a courier in Nanaimo</h2>
+
+    <p>
+      On top of the base formula, a few things change the price:
+    </p>
+
+    <ul>
+      <li><strong>Rush and hot-shot:</strong> +50% of the standard rate for an urgent same-day run. That buys priority dispatch and a direct route — see <a href="/services/rush-delivery/">rush and hot-shot service</a>.</li>
+      <li><strong>Court filing:</strong> a flat $35 to file documents at the Nanaimo courthouse.</li>
+      <li><strong>Out-of-town runs:</strong> routes beyond Nanaimo — <a href="/routes/nanaimo-victoria/">Victoria</a> down the Malahat, Parksville, Comox, Port Alberni — are quoted by distance. Longer drive, higher price.</li>
+    </ul>
+
+    <h2>Example prices for common runs</h2>
+
+    <p>
+      These are worked examples straight off the rate card, standard same-day, before any add-ons. Your real price depends on the exact route.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Distance (driven)</th><th>Math</th><th>Example price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>~5 km (cross-town)</td><td>$18 + (5 × $1.50)</td><td>$25.50</td></tr>
+        <tr><td>~15 km (edge of town)</td><td>$18 + (15 × $1.50)</td><td>$40.50</td></tr>
+        <tr><td>~25 km (out to Cedar or Lantzville)</td><td>$18 + (25 × $1.50)</td><td>$55.50</td></tr>
+        <tr><td>3-stop run (~20 km)</td><td>$18 + (2 × $5) + (20 × $1.50)</td><td>$58.00</td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      Running the same route every day or week? Recurring <a href="/services/scheduled-delivery/">scheduled routes</a> are billed as a flat monthly rate rather than trip by trip, which usually works out below one-off same-day pricing. Send your stops and how often you ship for a route price.
+    </p>
+
+    <h2>When a courier isn't your cheapest option</h2>
+
+    <p>
+      A same-day courier earns its price when speed matters: a part that's holding up a job, a filing with a deadline, a sample that has to reach the lab today. When none of that is true, it's often not the cheapest way to move something.
+    </p>
+
+    <p>
+      If a parcel isn't urgent and it's heading off-island or across the province, Canada Post or a regional carrier will almost always beat a courier on price for that kind of trip. We break down where each one fits in <a href="/blog/courier-vs-canada-post-purolator/">courier vs Canada Post vs Purolator</a>. We'll tell you when a run isn't worth couriering — it's a short conversation now versus a surprise on the invoice later.
+    </p>
+
+    <h2>Before you book: a quick checklist</h2>
+
+    <p>
+      Have these ready and the quote comes back faster and closer to the final number:
+    </p>
+
+    <ul>
+      <li>Exact pickup and dropoff addresses, including unit or suite.</li>
+      <li>How fast it has to land — standard same-day, or rush.</li>
+      <li>Rough size and weight, and whether it needs temperature control.</li>
+      <li>Number of stops, if it's more than a straight pickup-to-dropoff.</li>
+      <li>Any special handling: signature, chain-of-custody, or a court filing.</li>
+    </ul>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Rates and the example calculations: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+      <li>That most local couriers quote per job rather than posting prices: <a href="https://www.bbb.org/ca/bc/nanaimo/category/couriers" rel="nofollow">BBB directory of Nanaimo couriers</a> (accessed 22 December 2026).</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Courier cost FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Local Delivery for Your Nanaimo Business';
+const description = 'How same-day local delivery works for a Nanaimo shop or online store: what it costs, when to use a scheduled route, and how to set it up.';
+const date = '2026-12-24';
+
+const faqs = [
+  { q: 'How much does local delivery cost for a Nanaimo business?', a: 'A one-off same-day drop starts at an $18 base plus $1.50 per kilometre, so a short cross-town delivery is about $25.50 as an example. If you send deliveries every day, a scheduled route is billed as a flat monthly rate rather than trip by trip, which usually costs less per drop than booking each one. Send your volume for a route price.' },
+  { q: 'Can you handle several drops on one run?', a: 'Yes. Extra stops are $5 each on top of the base and mileage, so a driver can chain multiple customer deliveries into one circuit. For a shop clearing a day\'s online orders, that\'s usually cheaper than separate trips.' },
+  { q: 'Do I need to package orders a certain way?', a: 'Nothing special for most retail goods — just have them boxed or bagged with the delivery address and a contact name. Fragile or temperature-sensitive items should be flagged when you book so the driver can plan for them.' },
+  { q: 'Can my customers choose same-day at checkout?', a: 'That\'s between you and your store setup. Plenty of Nanaimo shops offer same-day as a local delivery option and hand the completed orders to a courier on a set schedule. Send a quote request and we can talk through what fits your order volume.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Guide" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Local Delivery for Your Nanaimo Business', url: '/blog/local-delivery-nanaimo-business/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      If you run a shop or an online store in Nanaimo, local delivery is one of the few ways to compete with the big carriers on the thing they can't do well: getting something to a customer across town the same day. A courier picks up at your counter and drops at your customer's door, usually within a few hours. Here's how it works, what it costs, and when a scheduled route beats booking each trip.
+    </p>
+
+    <h2>When same-day local delivery is worth it</h2>
+
+    <p>
+      Same-day works when the customer wants the thing now and would otherwise drive in to get it: a part, a prescription-adjacent product, a gift, a replacement, a restaurant supply, an online order from someone who lives ten minutes away. It's also how a lot of Nanaimo retailers keep a sale that would otherwise walk — "we can have it at your place this afternoon" closes the order.
+    </p>
+
+    <p>
+      It's not the right tool for everything. A non-urgent parcel heading off-island is cheaper through a regular carrier. Same-day <a href="/services/same-day-delivery/">local delivery</a> earns its price on the trips where speed and staying local are the whole point.
+    </p>
+
+    <h2>What it costs</h2>
+
+    <p>
+      A one-off delivery is billed from the standard rate card: an $18 base plus $1.50 per kilometre, with $5 for each additional stop. A few worked examples, standard same-day, before any add-ons:
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Run</th><th>Math</th><th>Example price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Single drop, ~5 km</td><td>$18 + (5 × $1.50)</td><td>$25.50</td></tr>
+        <tr><td>Single drop, ~12 km</td><td>$18 + (12 × $1.50)</td><td>$36.00</td></tr>
+        <tr><td>4-drop delivery circuit, ~18 km</td><td>$18 + (3 × $5) + (18 × $1.50)</td><td>$60.00</td></tr>
+      </tbody>
+    </table>
+
+    <p>
+      Those are examples; your real price depends on the route. Full rates are on the <a href="/pricing/">rate card</a>, and we break down what moves a price in <a href="/blog/courier-cost-nanaimo/">what a courier costs in Nanaimo</a>.
+    </p>
+
+    <h2>One-off bookings vs a scheduled route</h2>
+
+    <p>
+      If you send deliveries now and then, book them as you go. If you're handing off orders most days — a florist clearing the afternoon's online orders, a parts counter supplying the same three shops, a kitchen sending lunch runs — a <a href="/services/scheduled-delivery/">scheduled route</a> is the better deal.
+    </p>
+
+    <p>
+      Scheduled routes are billed as a flat monthly rate rather than trip by trip. The driver shows up at the same time, you hand over the day's orders, and you stop doing the per-trip math. For most shops sending more than a couple of deliveries a day, it works out below one-off pricing. Send your stops and frequency and we'll put a route price together.
+    </p>
+
+    <h2>Who's using it in Nanaimo</h2>
+
+    <p>
+      Local delivery fits more businesses than people expect. A few that lean on it:
+    </p>
+
+    <ul>
+      <li><strong>Retail and online stores</strong> offering same-day local delivery at checkout.</li>
+      <li><strong>Parts and supply counters</strong> (auto, plumbing, electrical) getting a part to a job site before the crew loses the afternoon.</li>
+      <li><strong>Print and sign shops</strong> delivering finished jobs on deadline.</li>
+      <li><strong>Pharmacies and clinics</strong> running regular local drops.</li>
+      <li><strong>Restaurants and caterers</strong> on fixed lunch or event runs.</li>
+    </ul>
+
+    <p>
+      More of these are broken down on the <a href="/industries/">industries page</a>.
+    </p>
+
+    <h2>Setting it up</h2>
+
+    <p>
+      Getting started is short. Have this ready and a quote comes back fast:
+    </p>
+
+    <ul>
+      <li>Roughly how many deliveries a day or week, and the days you need them.</li>
+      <li>The general delivery area — around town, or out to Lantzville, Cedar, Parksville.</li>
+      <li>Typical order size and whether anything needs special handling.</li>
+      <li>Whether you want set pickup times (a scheduled route) or ad-hoc bookings.</li>
+    </ul>
+
+    <p>
+      Send that with a quote request and we'll tell you whether one-off bookings or a scheduled route is the cheaper fit for your volume.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Rates, surcharges, and the example calculations: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Local delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

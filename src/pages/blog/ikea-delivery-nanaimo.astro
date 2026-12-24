@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'IKEA Delivery to Nanaimo Without a Truck';
+const description = 'How to get IKEA furniture to Nanaimo without renting a truck or taking the ferry: your options, the real costs, and where a courier fits.';
+const date = '2026-12-24';
+
+const faqs = [
+  { q: 'Is there an IKEA on Vancouver Island?', a: 'No. There\'s no IKEA store on the Island — the nearest full stores are on the Lower Mainland. You either make the trip across, order online for delivery, or have a courier bring your order over. That\'s the whole reason getting IKEA furniture to Nanaimo takes a bit of planning.' },
+  { q: 'Isn\'t it cheaper to just rent a truck and take the ferry?', a: 'Sometimes, but add it up first. A one-way truck or van rental, fuel, and a ferry fare for a vehicle add up quickly, plus most of a day. For a few boxes, a courier bringing the order to your door is often cheaper than the rental-plus-ferry route once your own time is counted.' },
+  { q: 'Can you deliver flat-pack boxes up a flight of stairs?', a: 'Tell us the access when you book — stairs, apartment, no elevator, tight hallway. Flat-pack boxes are heavy and awkward, and the driver plans for it if they know in advance. A wardrobe box is a two-person lift.' },
+  { q: 'Do you assemble the furniture too?', a: 'Assembly is offered on top of delivery. See the IKEA delivery service page for how delivery and assembly are quoted, and send a quote request with your item list.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Guide" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'IKEA Delivery to Nanaimo Without a Truck', url: '/blog/ikea-delivery-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Getting IKEA furniture to Nanaimo is its own small project. There's no IKEA store on Vancouver Island, so a new desk or a PAX wardrobe means a trip to the Lower Mainland, an online order, or a courier bringing it across. Here are the realistic options and what each one actually costs — including the one most people forget to add up.
+    </p>
+
+    <h2>Why it's a hassle in the first place</h2>
+
+    <p>
+      The nearest full IKEA stores are on the mainland. That leaves Island shoppers with a few ways to get the flat-packs home: drive over and bring them back yourself, order online for delivery, or have someone pick up your order and run it to your door. Each has a cost, and they're not close to equal once you count the ferry and your own day.
+    </p>
+
+    <h2>The truck-and-ferry math people skip</h2>
+
+    <p>
+      The "just rent a truck" plan feels cheap until you lay it out. A round trip to a mainland store and back to Nanaimo usually means a one-way van rental, fuel, a vehicle fare on the ferry both directions, and the better part of a day — often a full day once you factor loading, the crossing, and traffic on the other side.
+    </p>
+
+    <p>
+      For a single large piece you're set on choosing in person, that trip can still make sense. For a few boxes you already know you want, it's a lot of cost and time to move cargo a courier can bring over for less. Run your own numbers before you book the rental.
+    </p>
+
+    <h2>Where a courier fits</h2>
+
+    <p>
+      The simplest route for most orders: shop IKEA online, then have a courier pick up your order and deliver it to your home in Nanaimo. You skip the rental, the ferry lineup, and the day. The driver handles the flat-pack boxes — which are heavier and more awkward than they look — and gets them inside.
+    </p>
+
+    <p>
+      Delivery and assembly are quoted on the <a href="/services/ikea-delivery/">IKEA delivery service page</a>, which has its own pricing for order size and assembly. If you just want a sense of what moving boxes across town costs, the standard rate card starts at an $18 base plus $1.50 per kilometre — so a local drop in the 5–15 km band works out to roughly $25 to $40 as an example, before any size or assembly add-ons. Longer hauls and up-island routes cost more; full rates are on the <a href="/pricing/">rate card</a>.
+    </p>
+
+    <h2>Make the delivery go smoothly</h2>
+
+    <p>
+      Flat-pack delivery is easy to get right if the driver knows what they're walking into. Have this ready when you book:
+    </p>
+
+    <ul>
+      <li>Your IKEA order or item list, so we know the box count and sizes.</li>
+      <li>Where the order is waiting for pickup (a store or collection point) and your delivery address.</li>
+      <li>Access details: stairs, apartment, elevator or not, tight hallways, parking.</li>
+      <li>Whether you want assembly on top of delivery.</li>
+    </ul>
+
+    <p>
+      A wardrobe or bed-frame box is a two-person lift and won't fit in a car, so the more the driver knows up front, the smoother the drop.
+    </p>
+
+    <p>
+      IKEA is a trademark of Inter IKEA Systems B.V. We're an independent courier and aren't affiliated with or endorsed by IKEA.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Rates and the example calculation: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+      <li>Delivery and assembly options: <a href="/services/ikea-delivery/">IKEA delivery service page</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="IKEA delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>
