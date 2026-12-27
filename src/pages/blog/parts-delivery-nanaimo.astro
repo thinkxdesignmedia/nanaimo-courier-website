@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Parts Delivery in Nanaimo When the Line Is Down';
+const description = 'A car on the hoist or a crew waiting on a fitting costs more than the courier. How rush parts runs work across Nanaimo, and when a daily route is cheaper.';
+const date = '2026-12-27';
+
+const faqs = [
+  { q: 'How fast can you get a part across Nanaimo?', a: 'It depends on where the part is and where it\'s going — a run from the north-end suppliers to a shop downtown is short. We don\'t put a clock time on it; send the pickup and drop-off and we\'ll tell you what\'s realistic before you commit. A rush run goes ahead of standard same-day in the queue.' },
+  { q: 'What does a rush parts run cost?', a: 'Rush is the standard rate plus 50%. Standard is an $18 base plus $1.50 a kilometre, so a short 5 km cross-town run billed as rush works out to about $38 as an example. The firm price comes back once we have the addresses. Full rates are on the rate card.' },
+  { q: 'Can you run parts to the same shops every day?', a: 'Yes — that\'s a scheduled route. A supplier dropping to the same shops every afternoon sets a route and gets one price and one invoice a month instead of booking each trip. See scheduled delivery.' },
+  { q: 'Do you run parts to the other Island towns?', a: 'Yes. Out-of-town runs to Parksville, Duncan, Courtenay or Port Alberni are quoted by distance. Send the stops and we\'ll price it.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Business" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Parts Delivery in Nanaimo When the Line Is Down', url: '/blog/parts-delivery-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Parts delivery in Nanaimo is one of those jobs where the cost of the courier is never the real number. A car up on the hoist waiting for a sensor, a crew standing around a job site because the right fitting is sitting at the supplier across town — that's the money. The run is cheap next to the downtime it ends. Here's how a rush parts run works here, and when you're better off not booking one at all.
+    </p>
+
+    <h2>The math on a car stuck on the hoist</h2>
+
+    <p>
+      A bay that isn't turning over is lost revenue for the shop and a customer whose day is on hold. The part is usually close — most of the auto and industrial suppliers are clustered at the north end, and a lot of shops are five to ten minutes off that. The problem isn't distance, it's that nobody on the shop floor can leave to go get it. That's the gap a <a href="/services/rush-delivery/">rush run</a> fills: one driver goes and gets the part while your tech stays on the job.
+    </p>
+
+    <h2>Rush versus standard: what you're paying for</h2>
+
+    <p>
+      Standard <a href="/services/same-day-delivery/">same-day</a> gets your part moved the same day in the normal flow of the day's runs. Rush jumps it to the front — it goes ahead of standard bookings, direct, nothing else on the vehicle in the way. You pay for that priority: rush is the standard rate plus 50%.
+    </p>
+
+    <p>
+      Put a number on it. The standard rate is an $18 base plus $1.50 per kilometre, so a short 5 km cross-town hop runs $25.50 at standard. The same run as a rush works out to about $38 as an example — calculated from the <a href="/pricing/">rate card</a>, with the firm price coming back once we have the exact addresses. For a part that's holding up a $150-an-hour bay, that's not a hard call.
+    </p>
+
+    <h2>When a daily route beats booking each run</h2>
+
+    <p>
+      If you're a supplier dropping to the same shops every afternoon, booking each run one at a time is the expensive way to do it. A <a href="/services/scheduled-delivery/">scheduled route</a> is a set run on a fixed schedule — you give us the stops and how often, and it goes out the same way every day for a flat route price and one invoice a month. One-off rush runs get added to the same bill, so a busy day doesn't mean a pile of separate charges.
+    </p>
+
+    <p>
+      That setup suits more than parts houses. The same logic runs for print shops sending proofs, clinics moving samples, and any trade with a predictable supply drop. The <a href="/industries/">industries page</a> has more on who uses it.
+    </p>
+
+    <h2>What to have ready when you book</h2>
+
+    <p>
+      A parts run goes faster when the driver isn't guessing at the counter:
+    </p>
+
+    <ul>
+      <li>The part or order number, and the name it's under at the supplier.</li>
+      <li>Which counter or desk to collect from — wholesale and retail are often different doors.</li>
+      <li>The drop-off: the shop, and who's taking it in.</li>
+      <li>Whether it's paid or collect, so there's no hold-up at pickup.</li>
+    </ul>
+
+    <p>
+      Get that in when you book and the part is moving, not sitting while someone sorts out which invoice it's on.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Rates and the example calculation: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+      <li>Rush and scheduled options: <a href="/services/rush-delivery/">rush delivery</a>, <a href="/services/scheduled-delivery/">scheduled delivery</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Parts delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

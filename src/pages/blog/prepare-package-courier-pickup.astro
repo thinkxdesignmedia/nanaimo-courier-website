@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'How to Prep a Package for Same-Day Courier Pickup';
+const description = 'A few minutes of prep saves a redelivery. How to pack, label and hand off a package for same-day courier pickup in Nanaimo, and what proof of delivery covers.';
+const date = '2026-12-27';
+
+const faqs = [
+  { q: 'How should I label a package for a courier?', a: 'Full name, full address with the unit number, and a phone number or email for the drop — written on the box, not just told to the driver. If it\'s going to a business, add the person or department. Clear labels are what stop a package sitting unclaimed at a front desk.' },
+  { q: 'Do I need to pack it a certain way?', a: 'Pack it like it\'ll get handled, because it will. Anything fragile wrapped and snug with no room to shift, the box taped shut, documents in a sealed envelope. If it can leak, bag it first. The sender is responsible for the packaging holding up in transit.' },
+  { q: 'What is proof of delivery?', a: 'A record that the package arrived — who took it, and the date and time. Ask for it when you book if you need it for your file. It\'s the thing that settles a "it never showed up" dispute later, and it\'s worth having on anything that matters.' },
+  { q: 'What do you need to know when I book a pickup?', a: 'The pickup address and where exactly the package is waiting, the drop-off address with a contact, the size and rough weight, how soon it needs to land, and anything about access at either end — stairs, a buzzer, a loading dock, parking.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Guide" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'How to Prep a Package for Same-Day Courier Pickup', url: '/blog/prepare-package-courier-pickup/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Most same-day deliveries that go sideways don't fail on the road — they fail at the two ends. A box packed loose, a label with no unit number, nobody told the driver about the locked lobby. Five minutes of prep before a courier pickup saves the redelivery and the phone tag that follows. Here's how to get a package ready so it moves clean the first time.
+    </p>
+
+    <h2>Pack it for handling</h2>
+
+    <p>
+      A same-day package rides in a vehicle with other stops and gets picked up and set down more than once. Pack for that. Fragile things get wrapped and seated snug so nothing shifts in the box; a loose item in a half-empty box is the one that arrives broken. Tape the box shut properly — one strip across the seam isn't enough for anything with weight. Documents go in a sealed envelope so nothing slides out. Anything that can leak — a sample, a liquid, a container that isn't sure — gets bagged before it goes in. The sender is responsible for packaging that survives the trip, so it's worth the extra minute.
+    </p>
+
+    <h2>Label it so it can't go wrong</h2>
+
+    <p>
+      The address belongs on the package, written clearly, not just said to the driver at the door. Put the full name, the full address with the unit or suite number, and a phone number or email for the drop. If it's headed to a business, name the person or department — "reception" is where packages go to wait. A clear label is the difference between a delivery that lands and one that circles back because the front desk didn't know who it was for.
+    </p>
+
+    <h2>Tell the driver what they're walking into</h2>
+
+    <p>
+      Access is the other quiet killer of a smooth drop. When you book, flag anything that isn't a walk-up-to-the-door: stairs with no elevator, a buzzer or callbox, a gated complex, a back loading dock, tight or paid parking, a reception that closes at a certain time. The driver plans the stop around it if they know in advance. They can't if the first they hear of it is the locked door.
+    </p>
+
+    <h2>Ask for proof of delivery if you need it</h2>
+
+    <p>
+      Proof of delivery is a record of who received the package and when. For a lot of runs you'll never think about it — but on anything that matters, an invoice, a legal document, a part someone's waiting on, it's worth asking for when you book. It's the record that settles a dispute weeks later, when memory is the only other evidence. Our <a href="/faq/">FAQ</a> covers how we handle it.
+    </p>
+
+    <h2>Have the booking details ready</h2>
+
+    <p>
+      A pickup books fast when you've got the details in one place: pickup address and where the package is waiting, the drop-off with a contact, the size and rough weight, how soon it needs to be there, and the access notes above. That's everything a <a href="/services/same-day-delivery/">same-day</a> run needs to go straight out. Rough what it'll cost on the <a href="/pricing/">rate card</a>, then send the addresses for a firm price.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>How we handle proof of delivery and bookings: <a href="/faq/">FAQ</a>.</li>
+      <li>Rates: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Package prep FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Grocery and Pharmacy Runs for Nanaimo Seniors';
+const description = 'Groceries and prescriptions brought to the door for Nanaimo seniors and anyone who can\'t easily get out — how it works, what it costs, and the pharmacy\'s role.';
+const date = '2026-12-27';
+
+const faqs = [
+  { q: 'Can you bring groceries to the door?', a: 'Yes. We pick up an order you\'ve placed or paid for and bring it to the door — useful for anyone who can\'t get out easily, or for family arranging it from out of town. See the grocery pickup page for how it\'s set up.' },
+  { q: 'Can you deliver a prescription?', a: 'We can carry a prescription a pharmacy has already filled and bagged, but the pharmacy sets how its medications go out — they\'re responsible for confirming who receives it, and BC has specific rules, especially for controlled medications. Ask your pharmacy first; many deliver themselves or will tell you what they allow.' },
+  { q: 'What does a grocery run cost?', a: 'The standard rate is an $18 base plus $1.50 a kilometre, so a run from a north-end store to a home about 8 km away lands around $30 as an example. Cold items are fine on a short local run — just tell us if something needs to stay cold so it\'s handled quickly.' },
+  { q: 'Can family out of town set this up?', a: 'Yes, and a lot of these runs are arranged that way. Send the store or pharmacy, the delivery address, and a name and contact for whoever\'s at the door, and we\'ll quote it and keep you posted.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Community" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Grocery and Pharmacy Runs for Nanaimo Seniors', url: '/blog/grocery-pharmacy-delivery-seniors-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Grocery and pharmacy delivery matters most for the people who can't easily get to the store themselves — seniors in Nanaimo, anyone recovering or without a car, or a parent whose family lives off-Island and worries from a distance. The need is simple: get the groceries and the prescription to the door. How that works is mostly simple too, with one honest caveat about medications worth getting right.
+    </p>
+
+    <h2>Groceries to the door</h2>
+
+    <p>
+      The setup is the same as any pickup run: you place and pay for the order with the store, and we collect it and bring it to the door. It works for a weekly shop, a top-up when someone's housebound for a stretch, or a one-off when getting out isn't on. Because it's a short local run, the order moves quickly from store to door. The <a href="/services/grocery-pickup/">grocery pickup</a> page has the details on how it's arranged.
+    </p>
+
+    <p>
+      A lot of these runs are set up by family who don't live in town. That works fine — the person arranging it and the person at the door don't have to be the same, as long as we know who's receiving and how to reach them.
+    </p>
+
+    <h2>Prescriptions: the pharmacy's call</h2>
+
+    <p>
+      Prescriptions are where the honest line sits. A courier can carry a prescription that a pharmacy has filled, bagged and handed over for delivery — but the pharmacy, not the courier, decides how its medications get to a patient. The <a href="https://www.bcpharmacists.org/" rel="nofollow">College of Pharmacists of BC</a> treats delivery as part of the pharmacist's own responsibility: confirming the right person receives it, and following specific rules for controlled medications. So the first step is always the pharmacy — ask them. Many deliver themselves; others will tell you what they allow a courier to carry. We don't counsel on medication or stand in for the pharmacy; we move the package the pharmacy has approved to move.
+    </p>
+
+    <h2>What it costs</h2>
+
+    <p>
+      The standard rate is an $18 base plus $1.50 per kilometre. A run from a north-end store to a home about 8 km away works out to around $30 as an example, from the <a href="/pricing/">rate card</a>, with the firm price coming back once we have the addresses. For someone making the same trip every week, a <a href="/services/scheduled-delivery/">set weekly run</a> can be arranged so it's not re-booked each time.
+    </p>
+
+    <h2>Setting it up for someone else</h2>
+
+    <p>
+      If you're arranging this for a parent or a neighbour, send us the store or pharmacy, the delivery address, and a name and contact for whoever will be at the door. For a pharmacy, square it with them first so the hand-off on their end is sorted. From there it's a normal run, and we'll keep whoever set it up in the loop.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Rates and the example calculation: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+      <li>Grocery runs: <a href="/services/grocery-pickup/">grocery pickup</a>.</li>
+      <li>Prescription delivery rules in BC: <a href="https://www.bcpharmacists.org/" rel="nofollow">College of Pharmacists of BC</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Grocery and pharmacy delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

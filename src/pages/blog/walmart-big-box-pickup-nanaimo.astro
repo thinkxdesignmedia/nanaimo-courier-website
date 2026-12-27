@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Walmart and Big-Box Pickup in Nanaimo Without a Truck';
+const description = 'Bought something big at Walmart, Costco or a home store and it won\'t fit in the car? How courier pickup works for big-box orders in Nanaimo, and what it costs.';
+const date = '2026-12-27';
+
+const faqs = [
+  { q: 'Can you pick up a Walmart or Costco order for me?', a: 'Yes. You buy it, we collect it from the store and bring it to your door. The big-box stores are clustered at the north end on the Island Highway, which is a short run to most of Nanaimo. See the Walmart pickup page for how it works.' },
+  { q: 'What does a big-box pickup cost?', a: 'The standard rate is an $18 base plus $1.50 a kilometre, so a run from the north-end stores to a home about 10 km across town lands around $33 as an example, before any size add-on for a bulky item. Send what you bought and the addresses for a firm price.' },
+  { q: 'Will my item fit?', a: 'Tell us what it is — a flat-screen, a barbecue, a flat-pack, a patio set. Bulky items are priced by size, and the driver needs to know up front whether it\'s a two-person lift or won\'t go in a car, so the right vehicle turns up.' },
+  { q: 'Do I need to be home?', a: 'For a big item, yes — someone should be there to take it in and say where it goes. Let us know about stairs, an apartment, or no elevator when you book so the drop is planned for it.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Guide" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Walmart and Big-Box Pickup in Nanaimo Without a Truck', url: '/blog/walmart-big-box-pickup-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Walmart and big-box pickup in Nanaimo runs into the same wall every time: you found the thing, you bought the thing, and now the thing doesn't fit in your car. A barbecue, a 55-inch TV, a patio set, a flat-pack dresser — the north-end stores are full of stuff that's a two-person lift and won't go in a sedan. You don't need to rent a truck for one item. Here's how a courier pickup handles it and what it costs.
+    </p>
+
+    <h2>The stuff that won't fit in the car</h2>
+
+    <p>
+      The big-box cluster at the north end — Walmart and Costco on the Island Highway, the home-improvement stores nearby — sells plenty you can carry out and plenty you can't. Anything long, flat, heavy or boxed hits the limit of a normal car fast. The usual fixes are borrowing a truck, paying for a one-way rental, or leaving it and coming back. For a single item, all three are more hassle than the thing is worth.
+    </p>
+
+    <h2>How store pickup works</h2>
+
+    <p>
+      It's straightforward: you buy the item — in store or online for in-store pickup — and we collect it and bring it to your door. You don't hand over a vehicle or a day; the item just shows up. The <a href="/services/walmart-pickup/">Walmart pickup</a> and <a href="/services/grocery-pickup/">grocery pickup</a> pages cover the stores we run to most. If it's flat-pack furniture you're after, the <a href="/services/ikea-delivery/">IKEA delivery</a> page has the furniture-specific side of it.
+    </p>
+
+    <h2>What it costs</h2>
+
+    <p>
+      The standard rate is an $18 base plus $1.50 per kilometre. A run from the north-end stores to a home about 10 km across town works out to around $33 as an example, calculated from the <a href="/pricing/">rate card</a> — before any size add-on. Bulky items are priced by size rather than a flat figure, because a mattress and a toaster aren't the same job, so the firm price comes back once we know what you bought and where it's going.
+    </p>
+
+    <h2>Make the drop easy</h2>
+
+    <p>
+      A big item lands cleanest when the drop is planned. Tell us what it is so the right vehicle comes, and flag the access: stairs, an apartment, no elevator, a tight hallway, where to park. For anything heavy, have someone home to take it in and point to where it goes — a fridge-sized box in the entryway helps no one. The more the driver knows before they load, the less gets figured out awkwardly on the doorstep.
+    </p>
+
+    <p>
+      We're an independent courier and aren't affiliated with or endorsed by Walmart, Costco, or any store named here.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Rates and the example calculation: <a href="/pricing/">Nanaimo Courier rate card</a>.</li>
+      <li>Store pickup options: <a href="/services/walmart-pickup/">Walmart pickup</a>, <a href="/services/grocery-pickup/">grocery pickup</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Big-box pickup FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

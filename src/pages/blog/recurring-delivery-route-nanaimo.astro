@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Setting Up a Recurring Delivery Route in Nanaimo';
+const description = 'When the same packages go to the same places every day, a scheduled route beats booking each trip — one set price, one invoice a month. How to set one up.';
+const date = '2026-12-27';
+
+const faqs = [
+  { q: 'What is a scheduled delivery route?', a: 'A set run we do on a fixed schedule — daily or weekly — to the same stops. Interoffice mail between locations, samples from a clinic to the lab, a supplier\'s afternoon drops. Instead of booking each trip, the route goes out the same way every time for a flat price.' },
+  { q: 'How is a route priced?', a: 'By the stops and how often you run it. Send your list of stops and the frequency and we\'ll put a price together — a flat rate, billed once a month. We don\'t publish a per-day figure because no two routes are the same; a three-stop weekday run and a ten-stop one aren\'t the same job.' },
+  { q: 'Can we add an extra run on a route day?', a: 'Yes. A one-off run gets added to the same monthly invoice, so you\'re not booking and paying separately every time something comes up outside the regular route.' },
+  { q: 'What kinds of businesses use a route?', a: 'Offices moving interoffice mail, clinics sending samples to the lab, pharmacies, print shops sending proofs, and parts suppliers with a daily drop list. Anyone whose deliveries are predictable enough to put on a schedule. See the industries page.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Business" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Setting Up a Recurring Delivery Route in Nanaimo', url: '/blog/recurring-delivery-route-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      If the same packages leave your business for the same places every day, you're probably booking them one trip at a time — and paying for it. A recurring delivery route in Nanaimo turns that into one set run on a fixed schedule: same stops, same times, one flat price, one invoice a month. Here's when a route is worth setting up and how it works.
+    </p>
+
+    <h2>When a route makes sense</h2>
+
+    <p>
+      The test is simple: are your deliveries predictable? If a clinic sends samples to the same lab every afternoon, if an office shuttles mail between two locations daily, if a supplier drops to the same dozen shops each day — that's a route. The runs are already happening; a <a href="/services/scheduled-delivery/">scheduled route</a> just stops you re-booking and re-pricing them every single day.
+    </p>
+
+    <p>
+      Where it doesn't pay is the opposite case: deliveries that are one-off, to different places, at times you can't predict. Those are <a href="/services/same-day-delivery/">same-day</a> bookings, and a route would only get in the way.
+    </p>
+
+    <h2>How a route is priced</h2>
+
+    <p>
+      A route is priced on the stops and the frequency — not off a published table, because the jobs are too different to list a single number. A short weekday interoffice run and a ten-stop afternoon supply route are not the same work. You send the stops and how often you run them, and we put a flat price together for it. It's billed once a month, and any extra one-off run that week lands on the same invoice.
+    </p>
+
+    <p>
+      That one-invoice setup is half the point. Instead of a stack of separate charges to reconcile, the whole month's delivery is one line to approve.
+    </p>
+
+    <h2>Setting one up</h2>
+
+    <p>
+      To quote a route, we need the shape of it:
+    </p>
+
+    <ul>
+      <li>Every stop — pickups and drops — with addresses.</li>
+      <li>How often it runs: daily, certain weekdays, weekly.</li>
+      <li>The time window it has to land in, if there is one (a lab cut-off, an office close).</li>
+      <li>Anything about the stops the driver should know — a back dock, a buzzer, a front desk that signs.</li>
+    </ul>
+
+    <p>
+      Clinics and labs moving specimens on a schedule should also look at the <a href="/services/medical-courier/">medical courier</a> page, and the <a href="/industries/">industries page</a> covers how routes work for a few other trades.
+    </p>
+
+    <h2>A route plus the odd rush run</h2>
+
+    <p>
+      A route doesn't lock you into only the scheduled stops. The day something urgent comes up off-schedule, it goes out as a one-off and joins the same monthly bill. You get the predictable run handled on autopilot and the flexibility for the days that aren't predictable — without a second account or a separate invoice to chase.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Route and account details: <a href="/services/scheduled-delivery/">scheduled delivery</a>.</li>
+      <li>Who uses recurring routes: <a href="/industries/">industries</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Scheduled route FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

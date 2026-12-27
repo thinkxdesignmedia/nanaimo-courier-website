@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'When the Malahat Closes: Getting Deliveries Through';
+const description = 'The Malahat is the one pinch point between Nanaimo and Victoria. What a closure does to same-day delivery, the detours, and how to check before you book.';
+const date = '2026-12-27';
+
+const faqs = [
+  { q: 'What happens to a Nanaimo–Victoria delivery when the Malahat closes?', a: 'It either waits for the road to reopen or takes a long detour, so same-day timing is off the table until things clear. We\'ll tell you what\'s realistic when you book during a closure — we won\'t promise a time that depends on a highway we don\'t control.' },
+  { q: 'What are the detours when the Malahat is shut?', a: 'Two, both slow. BC Ferries runs the small Mill Bay–Brentwood Bay ferry, which fills fast and backs up with everyone else trying to get across. The other is the Pacific Marine Circle Route, the long way around through Lake Cowichan, Port Renfrew and Sooke — hours added. Neither moves the volume the highway does.' },
+  { q: 'How do I know if the Malahat is open?', a: 'DriveBC posts live highway status and any detour in effect. Check it before you book a Victoria run when the weather\'s bad, there\'s snow at the summit, or there\'s been a crash.' },
+  { q: 'Does a closure cost more?', a: 'A detour is a much longer drive, so an out-of-town Victoria quote reflects the distance actually travelled. We quote it before anything moves, so there\'s no surprise after the fact.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Routes" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'When the Malahat Closes: Getting Deliveries Through', url: '/blog/malahat-closure-deliveries/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      When the Malahat closes, the whole Nanaimo–Victoria run changes. It's the one stretch of highway every delivery between the two cities depends on, and when it shuts — a crash, flooding, snow at the summit — there's no quick way around it. If you're sending something to Victoria on a bad-weather day, it's worth knowing what a closure actually does to the delivery and how to check before you book.
+    </p>
+
+    <h2>Why one stretch of highway matters so much</h2>
+
+    <p>
+      The <a href="/routes/nanaimo-victoria/">Nanaimo to Victoria run</a> is a drive, not a ferry — down Highway 1 through Duncan, over the Malahat, into Victoria. The Malahat is the climb between Mill Bay and the top of the Saanich Inlet, and it's the only practical road link between the south Island and everywhere north of it. There's no parallel highway to shift onto. When it closes, there isn't a faster route five minutes over; there's a ferry and a very long way around, and that's it.
+    </p>
+
+    <h2>The two detours, and why neither is quick</h2>
+
+    <p>
+      BC Ferries runs the small Mill Bay–Brentwood Bay crossing, which skips the Malahat by water. During closures they've added sailings, but the boat is little — it carries around 19 vehicles a trip — so it fills in minutes and the lineups back up fast. In past closures cars were queued at the terminal hours before the first sailing.
+    </p>
+
+    <p>
+      The other option is the Pacific Marine Circle Route: the long way around through Lake Cowichan, Port Renfrew and Sooke into Victoria from the west. It works, but it adds hours to a trip that's normally about an hour and a half. Neither detour comes close to moving what the highway moves on a normal day, which is why a Malahat closure snarls the whole corridor rather than just rerouting it.
+    </p>
+
+    <h2>What a closure means for your delivery</h2>
+
+    <p>
+      Practically: same-day to Victoria becomes a maybe, not a given. A run already on the road may sit and wait for a reopening if that's faster than the detour, or take the long way if the closure is going to last. Either way the timing is out of anyone's hands, so we won't quote you a landing time we can't stand behind. What we will do is tell you honestly what the detour looks like that day, and a Victoria run that has to go the long way is quoted on the distance actually driven — priced before it leaves, not after.
+    </p>
+
+    <h2>Check before you book</h2>
+
+    <p>
+      On a clear day the corridor is routine. The days to check are the bad ones: heavy rain, snow or ice at the summit, or word of a crash. <a href="https://drivebc.ca/" rel="nofollow">DriveBC</a> posts live highway status and any detour in effect, and <a href="https://www.bcferries.com/" rel="nofollow">BC Ferries</a> posts advisories when extra Mill Bay sailings are running. A thirty-second look before you send something time-sensitive to Victoria saves a lot of guessing. If it's closed, we'll work out the realistic plan with you rather than promise the impossible.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Live highway status and detours: <a href="https://drivebc.ca/" rel="nofollow">DriveBC</a>.</li>
+      <li>Mill Bay–Brentwood Bay ferry advisories: <a href="https://www.bcferries.com/" rel="nofollow">BC Ferries</a>.</li>
+      <li>The normal run: <a href="/routes/nanaimo-victoria/">Nanaimo to Victoria courier</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Malahat closure FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>
