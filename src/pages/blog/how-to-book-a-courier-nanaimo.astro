@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'How to Book a Courier in Nanaimo: What to Expect';
+const description = 'First time booking a courier in Nanaimo? What we need from you, how the quote works, when to send it by, and what happens between pickup and proof of delivery.';
+const date = '2026-12-31';
+
+const faqs = [
+  { q: 'What do you need from me to book a delivery?', a: 'Four things: the pickup address, the drop-off address, roughly what it is and how big, and when it needs to land. With those we can quote it and get a driver moving. A name and number for both ends helps the driver sort out access.' },
+  { q: 'How do I get a price before I commit?', a: 'Send the two addresses through the quote request and we email a firm price before anything is picked up. The calculator on the pricing page gives you a ballpark in the meantime. There\'s no charge until you say go.' },
+  { q: 'How late can I book a same-day delivery?', a: 'It depends on the distance and the time of day — a short in-town run has a later cutoff than something up-Island. We lay out how cutoffs work in a separate post, but the short version is: send it as early as you can and we\'ll tell you what\'s still doable today.' },
+  { q: 'How do I know it arrived?', a: 'Every delivery ends with a proof of delivery — who received it, where and when, or where it was left if that was the arrangement. For a business account we can send that through with the invoice.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Guide" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'How to Book a Courier in Nanaimo: What to Expect', url: '/blog/how-to-book-a-courier-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      If you've never used a courier, booking one can feel like it should be complicated. It isn't. A same-day delivery in Nanaimo comes down to four pieces of information and a quick back-and-forth to confirm the price. Here's exactly how it goes, so you know what to have ready and what happens after you hit send.
+    </p>
+
+    <h2>What we need from you</h2>
+
+    <p>
+      Four things get a delivery moving: where it's being picked up, where it's going, roughly what it is and how big, and when it needs to arrive. That's it. A name and a cell number for each end helps too — not required, but it's what the driver uses to sort out a buzzer, a locked door or a "leave it with reception." If there's anything unusual about access — a gate code, a back entrance, a unit at the far end of a complex — a line about it saves a wasted trip.
+    </p>
+
+    <h2>How the quote works</h2>
+
+    <p>
+      We quote before we move, not after. Send the pickup and drop-off addresses through the <a href="/pricing/">quote request</a> and you'll get a firm price back by email before a driver is assigned. If you want a rough figure first, the calculator on the pricing page runs on the same rate card — an $18 base plus $1.50 a kilometre — so you can sanity-check it yourself. Nothing is charged until you confirm. No account is needed for a one-off; if you'll be booking regularly, ask about a business account and we'll set up monthly invoicing instead of quoting each run.
+    </p>
+
+    <h2>Timing: send it early</h2>
+
+    <p>
+      Same-day has a cutoff, and it moves with distance and the time of day. A short run across town can be booked much later than something headed to Victoria or up-Island, which has to account for the drive. The honest rule is simple: send the request as early as you can, and we'll tell you what's realistic for today rather than promise a time we can't make. If you want to understand why the cutoffs land where they do, we break it down in <a href="/blog/same-day-delivery-cutoff-times/">how cutoff times actually work</a>.
+    </p>
+
+    <h2>Pickup to proof of delivery</h2>
+
+    <p>
+      Once you confirm, a driver collects from the pickup address and takes it straight to the drop-off — for a <a href="/services/rush-delivery/">rush</a> it's a direct run with no other stops; a standard <a href="/services/same-day-delivery/">same-day</a> may be batched with nearby deliveries. At the other end you get a proof of delivery: who took it, where and when, or where it was left if that was the plan. How you pack and label it affects how cleanly it travels — a quick read of <a href="/blog/prepare-package-courier-pickup/">prepping a package for pickup</a> covers the basics. If anything about the run is unusual, the <a href="/contact/">contact page</a> is the place to ask before you book.
+    </p>
+
+  </article>
+
+  <FAQ title="Booking a courier FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Getting a Mainland Parcel to Nanaimo the Same Day';
+const description = 'Need something from Vancouver to a Nanaimo address today? How the ferry sets the clock, which terminal lands where, and how a local courier handles the Island leg.';
+const date = '2026-12-31';
+
+const faqs = [
+  { q: 'Can you pick something up in Vancouver and bring it to Nanaimo?', a: 'We\'re a Nanaimo and central Island courier, so we don\'t run the mainland side. What we do is take it from this end: if your item comes across on a sailing, we meet it at the Nanaimo terminal and run the last leg to the address. The crossing itself is the part that sets the timing.' },
+  { q: 'Which ferry lands where?', a: 'Two terminals serve Nanaimo. Departure Bay takes the sailing from Horseshoe Bay, a crossing of about an hour and forty minutes. Duke Point, south of town, takes the sailing from Tsawwassen, about two hours. Swartz Bay near Victoria is a third option if the item lands there and comes up the Island by road.' },
+  { q: 'How late can something arrive and still make it same day?', a: 'It comes down to the last useful sailing and the drive after it. Check in closes at least 30 minutes before departure, and the crossing is one and a half to two hours, so an item that misses the afternoon sailings is really a next-morning delivery. Send us the plan and we\'ll tell you what\'s realistic.' },
+  { q: 'What does the Island leg cost?', a: 'The run from the terminal to a Nanaimo address is priced on the standard card — an $18 base plus $1.50 a kilometre. Duke Point to a mid-town address is a longer leg than Departure Bay, so the distance decides it. We quote it before anything moves; the ferry fare itself is separate and set by BC Ferries.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Routes" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Getting a Mainland Parcel to Nanaimo the Same Day', url: '/blog/mainland-parcel-nanaimo-same-day/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Something's in Vancouver and it needs to be at a Nanaimo address today — a part, a document, a package that can't wait for the courier networks' next-day service. It's doable, but there's a piece of water in the way, and the ferry, not the driver, sets the clock. Knowing how the crossing works is the difference between "on the doorstep this afternoon" and "first thing tomorrow."
+    </p>
+
+    <h2>Be clear about who does which leg</h2>
+
+    <p>
+      We're a Nanaimo and central Vancouver Island courier — we don't run pickups on the mainland. The honest division of labour is this: you (or the sender) get the item onto a sailing, and we take it from the Nanaimo end. We meet it at the terminal and run the last leg to the address as a <a href="/services/same-day-delivery/">same-day delivery</a>. For a genuinely urgent item it's a <a href="/services/rush-delivery/">rush</a> straight off the boat. The crossing in the middle is the part neither of us controls, so it's worth planning around.
+    </p>
+
+    <h2>Which terminal lands where</h2>
+
+    <p>
+      Two terminals serve Nanaimo, and they're not interchangeable. <strong>Departure Bay</strong>, just north of downtown, takes the sailing from Horseshoe Bay — a crossing of about an hour and forty minutes, and the closer terminal to most of the city. <strong>Duke Point</strong>, south of town off the Nanaimo Parkway, takes the sailing from Tsawwassen — about two hours, and a longer drive into most Nanaimo addresses once it lands. A third option is Swartz Bay near Victoria, for an item that crosses there and comes up the Island by road, which turns it into a <a href="/routes/nanaimo-victoria/">Nanaimo–Victoria run</a> rather than a terminal pickup.
+    </p>
+
+    <h2>How the clock works</h2>
+
+    <p>
+      Same-day comes down to the last useful sailing. Check-in closes at least 30 minutes before a scheduled departure, the crossing is one and a half to two hours depending on the route, and then there's the drive from the terminal to the address. Stack those up and the math is simple: an item that makes an early-afternoon sailing lands with room to deliver the same day; one that only makes the evening boat is realistically a next-morning delivery. This is the same logic behind local <a href="/blog/same-day-delivery-cutoff-times/">same-day cutoff times</a> — distance and a fixed departure set the latest moment that still works.
+    </p>
+
+    <h2>Planning it so it actually lands today</h2>
+
+    <p>
+      Two things help. Confirm which terminal the item is sailing into before you assume a timing — Departure Bay and Duke Point land on opposite sides of town. And check the <a href="https://www.bcferries.com/" rel="nofollow">BC Ferries</a> schedule and any service notices for the day, because a cancelled or delayed sailing moves everything behind it. Send us the sailing and the delivery address and we'll line up the Island leg against it, with a firm price on that leg before anything moves — the <a href="/pricing/">rate card</a> is the same as any in-town run. The ferry fare is separate and set by BC Ferries.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Sailing schedules, durations and check-in times: <a href="https://www.bcferries.com/" rel="nofollow">BC Ferries</a>.</li>
+      <li>The Island leg, priced like any local run: <a href="/pricing/">Nanaimo courier rates</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Mainland-to-Nanaimo FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

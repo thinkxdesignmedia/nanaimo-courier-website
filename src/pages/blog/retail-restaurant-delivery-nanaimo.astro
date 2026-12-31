@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Same-Day Delivery for Nanaimo Retail and Restaurants';
+const description = 'Stock between locations, a customer order out the same day, or the thing you ran out of before the dinner rush: how a local courier backs up a Nanaimo shop or restaurant.';
+const date = '2026-12-31';
+
+const faqs = [
+  { q: 'Can you move stock between our two store locations?', a: 'Yes — that\'s a common run. A one-off transfer is booked like any delivery; if you shuffle stock between locations most days, a set daily route is cheaper per trip and lands on one monthly invoice.' },
+  { q: 'Can you deliver a customer\'s order the same day?', a: 'If it\'s in town and you can have it ready, yes. A lot of Nanaimo shops use same-day local delivery as a checkout option customers actually want — ordered in the morning, on the doorstep by afternoon. Send us the pickup and the customer\'s address and we\'ll quote it.' },
+  { q: 'We ran out of something mid-service — how fast can you get it?', a: 'For an in-town run it\'s a pickup and a short drive. We won\'t promise a to-the-minute time, but a rush gets priority and we\'ll tell you what\'s realistic the moment you send it. For a restaurant mid-rush, that\'s usually a lot faster than closing the kitchen on an item.' },
+  { q: 'Do you deliver food safely?', a: 'We move packaged goods and supplies between businesses and to customers. We don\'t make temperature-controlled or food-safety claims the way a specialist cold-chain carrier would — if a run needs certified handling, tell us up front so we can be straight about whether it\'s a fit.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Business" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Same-Day Delivery for Nanaimo Retail and Restaurants', url: '/blog/retail-restaurant-delivery-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Retail and food service run on being in stock at the right moment. A customer wants it today, not next-day shipped. The dinner rush doesn't wait while someone drives to the other location for more of the thing you just ran out of. A second store is empty of a size that's piled up at the first. None of that is a freight problem — it's a across-town problem, and a local courier is the cheapest way to solve it without pulling a staff member off the floor to drive.
+    </p>
+
+    <h2>Stock between locations</h2>
+
+    <p>
+      If you run more than one spot in Nanaimo, inventory never sits evenly. One store sells out of a line the other has stacked in the back. A <a href="/services/same-day-delivery/">same-day run</a> moves it across without closing a till or sending your best salesperson on a round trip. If it's a daily pattern — the downtown location always needs topping up from the warehouse, say — a <a href="/services/scheduled-delivery/">standing route</a> at a set time is cheaper per trip and lands on one invoice instead of a dozen bookings.
+    </p>
+
+    <h2>Customer orders out the same day</h2>
+
+    <p>
+      Same-day local delivery is something Nanaimo shoppers will pick at checkout when it's offered, and most shops can't justify a driver on payroll for it. Handing those runs to a courier lets you offer "ordered today, delivered today" inside town without the overhead. You pack it, we pick it up and take it to the customer, and the proof of delivery records who received it. We go deeper on this in <a href="/blog/local-delivery-nanaimo-business/">local delivery for your Nanaimo business</a>.
+    </p>
+
+    <h2>The mid-service scramble</h2>
+
+    <p>
+      For a restaurant, running out of something in the middle of service is its own kind of emergency. Rather than 86 the dish or send a line cook across town, a <a href="/services/rush-delivery/">rush run</a> picks it up from the supplier or your other kitchen and brings it. We won't promise an exact minute, but an in-town rush is a pickup and a short drive, and it gets priority over batched deliveries. One honest note: we move packaged goods and supplies — we don't make the temperature-controlled, food-safety guarantees a dedicated cold-chain carrier does, so if a run genuinely needs certified handling, say so up front and we'll tell you straight whether it's a fit.
+    </p>
+
+    <h2>What it costs</h2>
+
+    <p>
+      Standard rates: an $18 base, $1.50 a kilometre, $5 per extra stop. As an example at today's rates, an 8 km transfer between two Nanaimo locations is about $30, and a customer drop across town sits in the same range depending on distance. A daily route is a set price once we know the stops. Retail and restaurants are a core part of who we deliver for — see the <a href="/industries/">business courier</a> page — and you can get a firm number through the <a href="/pricing/">quote request</a> before anything moves.
+    </p>
+
+  </article>
+
+  <FAQ title="Retail and restaurant delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

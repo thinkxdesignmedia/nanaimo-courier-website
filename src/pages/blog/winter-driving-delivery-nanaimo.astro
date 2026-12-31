@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Winter Driving and Same-Day Delivery on Vancouver Island';
+const description = 'How winter roads change same-day delivery around Nanaimo: where the snow actually lands, the law on the mountain routes, and how to plan a run when the weather turns.';
+const date = '2026-12-31';
+
+const faqs = [
+  { q: 'Does snow stop same-day delivery in Nanaimo?', a: 'In town, rarely. Nanaimo\'s lowland streets usually clear fast. What slows things down is elevation and the routes out of town: the Malahat to Victoria and the Highway 4 summit to Port Alberni both hold snow and ice when the city is just wet. We plan around the day\'s conditions rather than pretend the roads are normal.' },
+  { q: 'Are winter tires required on Vancouver Island?', a: 'On the designated mountain and rural routes, yes. BC law requires winter tires or chains from October 1 through the end of March or April, depending on the route, on stretches that include the Malahat section of Highway 1 and Highway 4 over the Alberni summit. City streets in Nanaimo aren\'t designated, but the roads we take out of town often are.' },
+  { q: 'Will a delivery still arrive the same day if it snows?', a: 'Often, but we won\'t promise a landing time that depends on a pass we don\'t control. If the Malahat or the Highway 4 summit is snowed in, we\'ll tell you what\'s realistic before anything moves instead of guessing.' },
+  { q: 'How do I check road conditions before booking a winter run?', a: 'DriveBC posts live status for every highway, including closures, snow and chain-up notices. On a bad-weather day it\'s worth a thirty-second look before you send something time-sensitive up-Island or over the Malahat.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Routes" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Winter Driving and Same-Day Delivery on Vancouver Island', url: '/blog/winter-driving-delivery-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      Winter on central Vancouver Island isn't the winter the rest of Canada pictures. Nanaimo spends most of it wet, not buried. But a few times a season the snow line drops, and when it does it doesn't land evenly — the city stays driveable while the roads out of town turn to ice. If you're sending something same-day in December or January, the weather that matters usually isn't the weather outside your window.
+    </p>
+
+    <h2>Where the snow actually lands</h2>
+
+    <p>
+      In town, <a href="/services/same-day-delivery/">same-day delivery</a> carries on through most of winter. Nanaimo sits at sea level, the main roads get cleared and salted, and a wet morning is just a wet morning. The trouble starts when you leave the lowland. The two routes that give us grief are the climbs: the Malahat on the way to Victoria, and the Highway 4 summit — the Hump — on the way to Port Alberni. Both sit a few hundred metres up, and both can be snowing hard while Nanaimo is only raining. A run that's routine in July becomes a conditions call in January.
+    </p>
+
+    <h2>The law on the mountain routes</h2>
+
+    <p>
+      BC requires winter tires or chains on its designated routes from October 1 until the end of March or April, depending on the road. On the Island those designated stretches include the Malahat section of <a href="/routes/nanaimo-victoria/">Highway 1</a> and Highway 4 over the Alberni summit on the way to <a href="/routes/nanaimo-port-alberni/">Port Alberni</a>. Nanaimo's own streets aren't on the list, but the roads we take to reach the rest of the Island are, which is the part worth knowing when you book a winter run out of town. The province keeps a current map of exactly which segments are covered each season.
+    </p>
+
+    <h2>What a snow day does to a run</h2>
+
+    <p>
+      A dusting changes nothing. A real storm changes the plan. Up-Island and over-the-Malahat deliveries slow to the speed of the pass, and if a highway closes — a crash on a slick grade, snow faster than the plows can clear it — same-day becomes a maybe. We'd rather tell you that straight than quote a time we can't stand behind. In-town runs usually keep moving; it's the out-of-town legs where winter sets the clock, not us. When the Malahat is the problem specifically, we've written about <a href="/blog/malahat-closure-deliveries/">what a closure does and the detours</a> separately.
+    </p>
+
+    <h2>Planning a winter delivery</h2>
+
+    <p>
+      Two habits save most of the headache. First, build in margin: if something has to reach Victoria or Port Alberni on a snowy day, send it early rather than at the edge of the cutoff, because the drive will take longer than the map says. Second, check <a href="https://drivebc.ca/" rel="nofollow">DriveBC</a> before you commit to a time — it posts live closures, snow and chain-up notices for every Island highway. If conditions are against us, we'll work out a realistic plan with you rather than put a driver on a pass that isn't safe. The pricing doesn't change for weather on an in-town run; an out-of-town quote reflects the distance actually driven, the same as any other day.
+    </p>
+
+    <h2>Sources</h2>
+
+    <ul>
+      <li>Winter tire and chain law, dates and designated routes: <a href="https://www2.gov.bc.ca/gov/content/transportation/driving-and-cycling/traveller-information/seasonal/winter-driving/winter-tire-and-chain-up-routes" rel="nofollow">Province of BC — Designated Winter Tire &amp; Chain Routes</a>.</li>
+      <li>Live highway conditions and closures: <a href="https://drivebc.ca/" rel="nofollow">DriveBC</a>.</li>
+      <li>Our rates don't change for weather in town: <a href="/pricing/">Nanaimo courier rates</a>.</li>
+    </ul>
+
+  </article>
+
+  <FAQ title="Winter delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

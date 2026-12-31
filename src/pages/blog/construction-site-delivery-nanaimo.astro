@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Construction Site Deliveries in Nanaimo';
+const description = 'Keeping a Nanaimo job site moving: rush runs for the fitting you forgot, the part that failed inspection, and small gear between jobs — so the crew isn\'t standing around.';
+const date = '2026-12-31';
+
+const faqs = [
+  { q: 'Can you deliver to an active construction site?', a: 'Yes. We just need the site address or a cross street, a name and number for whoever\'s receiving, and anything we should know about access — a locked gate, a muddy approach, where to pull in. If nobody\'s there to take it, tell us where to leave it and we\'ll note the drop on the proof of delivery.' },
+  { q: 'How fast can you get a part to the site?', a: 'For an in-town run it\'s a pickup and a drive, so it\'s usually a matter of a couple of hours once a driver\'s assigned — faster on a rush. We won\'t quote a to-the-minute promise, but we\'ll tell you what\'s realistic when you send the request, and a rush gets priority over batched runs.' },
+  { q: 'Do you run materials to sites outside Nanaimo?', a: 'We cover Nanaimo and central Vancouver Island. Runs out to Parksville, Ladysmith, Duncan or further are quoted on distance. If your crews are spread across a few sites, a set daily route is usually cheaper than booking each trip.' },
+  { q: 'What does a construction run cost?', a: 'Same rate card as everything else: an $18 base plus $1.50 a kilometre, extra stops $5 each. A 15 km cross-town run works out to about $40.50 at today\'s rates as an example; a rush is priced higher for the priority. Send the addresses and we\'ll email a firm price first.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Business" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Construction Site Deliveries in Nanaimo', url: '/blog/construction-site-delivery-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      On a construction site, the expensive thing is rarely the part — it's the crew standing around waiting for it. A framing crew idle because the right fasteners are back at the supplier, an inspection held up because one fitting is wrong, a sub who can't start until the plans land. When that happens, driving someone back across Nanaimo to fetch it costs you two trades for an hour each way. A courier run costs a fraction of that, and nobody leaves the site.
+    </p>
+
+    <h2>The runs that actually come up</h2>
+
+    <p>
+      It's usually one of a few things. The fitting or fastener somebody forgot to load, sitting on the counter at the supplier. A part that failed inspection and has to be swapped before the inspector comes back. Drawings, a permit copy or a signed change order that has to be on site before work carries on. A small tool or piece of gear needed at one job that's sitting at another. None of it is heavy freight — it's the small, urgent stuff that stops a crew cold when it's in the wrong place.
+    </p>
+
+    <p>
+      That's what a <a href="/services/rush-delivery/">rush delivery</a> is built for: one driver, your run, straight from the supplier or your shop to the site. For the everyday, non-urgent version — restocking consumables, moving gear between sites on a schedule — a <a href="/services/same-day-delivery/">same-day run</a> or a standing route fits better.
+    </p>
+
+    <h2>Getting onto a site cleanly</h2>
+
+    <p>
+      Sites are harder to deliver to than an office, so a few details up front save a wasted trip. Give us the address or a cross street if the lot doesn't have a number yet, and a name and cell for whoever's receiving. Flag the access: a locked gate and the code or who holds the key, a soft or muddy approach, where a vehicle can actually pull in. If the crew might be around the back or up a floor, say so. And if there's a chance nobody's free to take it, tell us where to leave it — we'll record the drop and who we spoke to on the proof of delivery so there's no argument later.
+    </p>
+
+    <h2>When a daily route makes more sense</h2>
+
+    <p>
+      If you're running several active sites around Nanaimo, booking each trip one at a time adds up. A <a href="/services/scheduled-delivery/">scheduled route</a> — the same loop at the same time each day — is usually cheaper per stop and predictable to budget: one set price, one invoice a month instead of a pile of one-off charges. We lay out how that works in <a href="/blog/recurring-delivery-route-nanaimo/">setting up a recurring route</a>. Builders and trades are a big part of who we move for; there's more on the <a href="/industries/">business courier</a> page.
+    </p>
+
+    <h2>What it costs</h2>
+
+    <p>
+      No special construction rate — it's the standard card. An $18 base, $1.50 a kilometre, $5 for each extra stop. As an example at today's rates, a 15 km run across town is about $40.50; a short hop from a north-end supplier to a nearby site is less. A rush is priced higher because it jumps the queue. Send the pickup and drop-off addresses through the <a href="/pricing/">quote request</a> and you'll get a firm price before a driver rolls — no surprise on the invoice.
+    </p>
+
+  </article>
+
+  <FAQ title="Construction delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>

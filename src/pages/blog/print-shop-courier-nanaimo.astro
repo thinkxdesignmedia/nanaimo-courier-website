@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogHero from '../../components/BlogHero.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import FAQ from '../../components/FAQ.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+
+const title = 'Courier Runs for Nanaimo Print and Sign Shops';
+const description = 'Proofs out for sign-off, finished jobs to the client, and rush runs when the event is tomorrow: how same-day courier keeps a Nanaimo print or sign shop on deadline.';
+const date = '2026-12-31';
+
+const faqs = [
+  { q: 'Can a courier deliver a large-format sign or banner?', a: 'Yes, within reason — rolled banners, foam-board signs, framed prints and boxed jobs all travel fine in a vehicle. For anything oversized or awkward, tell us the rough size when you send the request so we bring the right vehicle instead of turning up and finding it won\'t fit.' },
+  { q: 'How do you handle a proof that needs a signature?', a: 'We deliver the proof, the client signs, and we bring it back the same run if you need the hard copy returned. The proof of delivery records who received it and when, so there\'s a record the sign-off happened.' },
+  { q: 'Can you do a regular daily pickup from our shop?', a: 'That\'s one of the better fits for a print shop. A set daily run — out for delivery at the same time each afternoon — means finished jobs leave on a predictable schedule for one set price and one monthly invoice, instead of booking each drop separately.' },
+  { q: 'What about a rush job for an event tomorrow?', a: 'That\'s a rush run: one driver, straight from your shop to the venue or client. Send it as early as you can and we\'ll tell you what\'s realistic — we won\'t promise a time we can\'t make, but a rush gets priority.' },
+];
+---
+
+<BaseLayout {title} {description}>
+  <BlogHero title={title} date={date} description={description} category="Business" />
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={{ items: [
+      { name: 'Home', url: '/' },
+      { name: 'Blog', url: '/blog/' },
+      { name: 'Courier Runs for Nanaimo Print and Sign Shops', url: '/blog/print-shop-courier-nanaimo/' },
+    ] }}
+  />
+
+  <article class="section-container prose prose-invert prose-lg max-w-3xl">
+
+    <p>
+      A print or sign shop lives and dies by deadlines that aren't yours — the event is on Saturday whether the banner's ready or not, the client needs the proof signed before they'll approve the run, the grand opening doesn't move because your delivery van is already out. When the schedule is that tight, the last thing you want is a finished job sitting on a rack because nobody's free to drive it across town. That's the gap a courier fills for a shop like yours.
+    </p>
+
+    <h2>The runs a print shop actually needs</h2>
+
+    <p>
+      Three jobs come up again and again. Proofs out to a client for sign-off, and often back again once they've initialled them. Finished work — signage, banners, boxed print orders — dropped at the client, the venue or the site. And the rush: the job that has to be somewhere tomorrow and can't wait for the next scheduled van. A <a href="/services/same-day-delivery/">same-day run</a> covers the first two; the third is a <a href="/services/rush-delivery/">rush delivery</a>, one driver straight from your door to the destination.
+    </p>
+
+    <h2>Getting the awkward stuff there in one piece</h2>
+
+    <p>
+      Print and signage aren't shaped like parcels, and that's worth a word when you book. Rolled banners, foam-board and coroplast signs, framed pieces, boxed stationery runs — all fine in a vehicle, but tell us the rough size and whether it's rigid or rolled so we turn up with something it fits in. If a proof needs a signature, we'll wait for it and bring the signed copy back on the same run, with the proof of delivery noting who signed and when. The handling basics are the same as any job; we cover them in <a href="/blog/prepare-package-courier-pickup/">prepping a package for pickup</a>.
+    </p>
+
+    <h2>Why a standing run suits a shop</h2>
+
+    <p>
+      Most print shops push the bulk of their deliveries out in the afternoon once jobs come off the press or the plotter. That's a natural fit for a <a href="/services/scheduled-delivery/">scheduled route</a>: a driver who comes by at the same time each day, takes whatever's ready, and runs it. You get a predictable departure, one set price and a single monthly invoice instead of a stack of one-off bookings. When something urgent lands on top of the regular run, book it as a rush and it jumps ahead. There's more on how standing routes work in <a href="/blog/recurring-delivery-route-nanaimo/">setting up a recurring route</a>, and on who we move for on the <a href="/industries/">business courier</a> page.
+    </p>
+
+    <h2>What it costs</h2>
+
+    <p>
+      The standard card applies: an $18 base, $1.50 a kilometre, $5 per extra stop. As an example at today's rates, a 10 km run from a shop to a client across Nanaimo is about $33, and a multi-drop afternoon is the base run plus $5 a stop. A standing daily route is quoted as a set price once we know the stops. Send your shop address and a typical drop through the <a href="/pricing/">quote request</a> and we'll put a number to it before anything moves.
+    </p>
+
+  </article>
+
+  <FAQ title="Print and sign delivery FAQ" faqs={faqs} />
+
+  <QuoteForm />
+</BaseLayout>
